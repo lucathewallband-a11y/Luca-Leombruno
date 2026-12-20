@@ -177,8 +177,10 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
+const VER="8";
+fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
-Promise.all([fetch("contenuti.json").then(r=>r.json()),fetch("banner.json").then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||""]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
+Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||""]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
 const CATS=[["all","Tutto"],["doc","Documentaries"],["making","Making of"],["cribs","Cribs"],["trl","TRL"],["vhs","VHS"]];
 const EMBED=location.protocol==="https:"&&!/claude|anthropic/i.test(location.hostname);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
