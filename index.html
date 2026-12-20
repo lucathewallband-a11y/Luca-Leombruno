@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rewind">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--y:#ffe500;--k:#111;--p:#ff2e88;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f4f4f4);--card:light-dark(#f3f3f3,#1d1d1d);--mut:light-dark(#555,#aaa)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -93,6 +93,29 @@ nav.tab a:hover{color:var(--y)}
 .mbox{width:min(900px,100%)}
 .mbox .screen{border-radius:12px;overflow:hidden}
 .mbox .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+
+#zap{position:fixed;inset:0;z-index:8;background:#000;color:#fff;display:none}
+#zap.on{display:block}
+body.zapping{overflow:hidden}
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}#feed::-webkit-scrollbar{display:none}
+.sl{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(70px + env(safe-area-inset-top)) 0 calc(150px + env(safe-area-inset-bottom))}
+.sl.v .vid{aspect-ratio:9/16;height:100%;width:auto;margin:0 auto;max-width:100%}.sl.v{padding:0}.sl.v .info{text-shadow:0 1px 4px #000}
+.sl .vid{width:100%;aspect-ratio:16/9;background:#111;position:relative;display:grid;place-items:center}
+.sl .vid iframe,.sl .vid img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.sl .vid .nm{font-family:"Archivo Black";font-size:28px;color:var(--y);text-shadow:2px 2px 0 var(--p);padding:0 16px;text-align:center}
+.osd{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;font:400 34px/1 VT323,monospace;color:#3f6;text-shadow:0 0 6px #3f6}
+.sl .info{position:absolute;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom))}
+.sl .info h3{font-size:22px}
+.sl .info .a{color:var(--y);font-weight:800;margin:4px 0}
+.sl .info p{margin:0;color:#ccc;font-size:15px;max-width:60ch}
+.zbar{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;gap:8px;z-index:2}
+.zbar button,.zbar a{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.15);color:#fff;font:800 14px Archivo;display:grid;place-items:center;text-decoration:none;cursor:pointer}
+#snd.on{background:var(--y);color:var(--k)}
+.hint{position:absolute;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:#888;animation:hb 1.6s infinite}
+@keyframes hb{50%{transform:translateY(-6px)}}
+#noise{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background-size:200px;z-index:3}
+#noise.on{opacity:.9;transition:none}
+@media(prefers-reduced-motion:reduce){.hint{animation:none}#noise{display:none}}
 </style>
 </head>
 <body>
@@ -137,8 +160,13 @@ nav.tab a:hover{color:var(--y)}
 
 <footer><div class="wrap">Fan made. Video su YouTube.</div></footer>
 
-<nav class="tab"><a href="#home">Home</a><a href="#archivio">Archive</a><a href="#eventi">Nights</a><a href="#scena">Scene</a></nav>
+<nav class="tab"><a href="#zap">Zap</a><a href="#home">Home</a><a href="#archivio">Archive</a><a href="#eventi">Nights</a><a href="#scena">Scene</a></nav>
 
+<div id="zap" aria-label="Zapping">
+ <div class="zbar"><button type="button" id="snd" aria-pressed="false">🔇</button><a href="#home">Archive</a></div>
+ <div id="feed"></div>
+ <div id="noise"></div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video">
  <div class="mbox"><div class="screen" id="mscreen"></div>
   <p id="mds"></p><div class="row"><a class="btn" id="myt" href="#">Apri su YouTube</a><button class="btn k" id="mclose" type="button">Chiudi</button></div></div>
@@ -148,7 +176,7 @@ nav.tab a:hover{color:var(--y)}
 {
 let V=[];
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
-Promise.all([fetch("contenuti.json").then(r=>r.json()),fetch("banner.json").then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||""]).filter(v=>v[0]);start()}).catch(()=>{});
+Promise.all([fetch("contenuti.json").then(r=>r.json()),fetch("banner.json").then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||""]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
 const CATS=[["all","Tutto"],["doc","Documentaries"],["making","Making of"],["cribs","Cribs"],["trl","TRL"],["vhs","VHS"]];
 const EMBED=location.protocol==="https:"&&!/claude|anthropic/i.test(location.hostname);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -164,6 +192,29 @@ const card=v=>`<a class="c" href="${yt(v[0])}" data-id="${v[0]}"><div class="th"
 $("rows").innerHTML=CATS.slice(1).map((c,i)=>(i%2===0?ad(i/2):"")+`<div class="rowh"><h2>${c[1]}</h2><div class="nb"><button type="button" data-r="${c[0]}" data-d="-1" aria-label="Indietro">‹</button><button type="button" data-r="${c[0]}" data-d="1" aria-label="Avanti">›</button></div></div><div class="rail" id="r-${c[0]}">${V.slice(2).filter(v=>v[5]===c[0]).map(card).join("")}</div>`).join("");
 };
 $("rows").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=$("r-"+b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:"smooth"})});
+
+let snd=false,cur=-1,order=[];
+const post=(f,i)=>{const fr=$("feed").querySelector(`[data-i="${i}"] iframe`);fr&&fr.contentWindow&&fr.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:[]}),"*")};
+const noiseUrl=(()=>{const c=document.createElement("canvas");c.width=c.height=200;const x=c.getContext("2d"),d=x.createImageData(200,200);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c.toDataURL()})();
+$("noise").style.backgroundImage=`url(${noiseUrl})`;
+const buildZap=()=>{const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const L=sh(V.map((_,i)=>i).filter(i=>i>0&&V[i][5]!=="short")),S=sh(V.map((_,i)=>i).filter(i=>V[i][5]==="short"));order=[0];
+while(L.length||S.length){if(S.length)order.push(S.shift());if(L.length)order.push(L.shift());if(L.length)order.push(L.shift())}
+$("feed").innerHTML=order.map((k,n)=>{const v=V[k];return `<section class="sl${v[5]==="short"?" v":""}" data-i="${n}"><div class="osd">CH ${String(n+1).padStart(2,"0")}</div><div class="vid">${thumb(v[0])}<span class="nm">${esc(v[2])}</span></div><div class="info"><h3>${esc(v[1])}</h3><div class="a">${esc(v[2])}</div><p>${esc(v[7])}</p></div>${n===0?'<div class="hint">↑ scorri per cambiare canale</div>':""}</section>`}).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)tune(+e.target.dataset.i)}),{root:$("feed"),threshold:[.6]});
+$("feed").querySelectorAll(".sl").forEach(el=>io.observe(el));};
+const tune=n=>{if(n===cur)return;const old=$("feed").querySelector(`[data-i="${cur}"] .vid`);if(old){old.querySelector("iframe")?.remove()}
+cur=n;const z=$("noise");z.classList.add("on");setTimeout(()=>z.classList.remove("on"),180);
+if(!EMBED||!$("zap").classList.contains("on"))return;const v=V[order[n]],box=$("feed").querySelector(`[data-i="${n}"] .vid`);
+const f=document.createElement("iframe");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.setAttribute("allowfullscreen","");f.title=v[1];
+f.src=`https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1&mute=1&playsinline=1&controls=0&rel=0&enablejsapi=1`;
+f.addEventListener("load",()=>{if(snd)setTimeout(()=>post("unMute",n),900)});box.appendChild(f)};
+$("snd").addEventListener("click",()=>{snd=!snd;$("snd").textContent=snd?"🔊":"🔇";$("snd").classList.toggle("on",snd);$("snd").setAttribute("aria-pressed",snd);post(snd?"unMute":"mute",cur);post("playVideo",cur)});
+$("feed").addEventListener("click",e=>{if(!EMBED){const sl=e.target.closest(".sl");if(sl)location.href=yt(V[order[+sl.dataset.i]][0]);return}if(e.target.closest(".vid")||e.target.closest(".info")){if(!snd)$("snd").click();}});
+addEventListener("keydown",e=>{if(!$("zap").classList.contains("on"))return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const t=$("feed").querySelector(`[data-i="${cur+(e.key==="ArrowDown"?1:-1)}"]`);t&&t.scrollIntoView({behavior:"smooth"})}});
+const route=()=>{const on=!location.hash||location.hash==="#zap";$("zap").classList.toggle("on",on);document.body.classList.toggle("zapping",on);
+if(on){const c=cur;cur=-1;tune(c<0?0:c)}else{const f=$("feed").querySelector(`[data-i="${cur}"] iframe`);f&&f.remove()}};
+addEventListener("hashchange",route);
 document.addEventListener("click",e=>{if(!EMBED)return;const a=e.target.closest("[data-id]");if(!a)return;e.preventDefault();const id=a.dataset.id;
 $("mscreen").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;$("myt").href=yt(id);$("mds").textContent=(V.find(v=>v[0]===id)||[])[7]||"";$("modal").classList.add("on")});
 const close=()=>{$("modal").classList.remove("on");$("mscreen").innerHTML=""};
@@ -173,7 +224,7 @@ let ev=[];try{ev=JSON.parse(localStorage.getItem("ppr-ev")||"[]")}catch(_){}
 const drawEv=()=>{if(!ev.length)return;$("evlist").innerHTML=ev.map(x=>`<div class="ev"><b>${esc(x.n)}</b><br>${esc(x.c)} · ${esc(new Date(x.d+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"long"}))}${x.t?"<br>"+esc(x.t):""}</div>`).join("")};
 drawEv();
 $("evform").addEventListener("submit",e=>{e.preventDefault();ev.push({n:$("evname").value,c:$("evcity").value,d:$("evdate").value});ev.sort((a,b)=>a.d.localeCompare(b.d));try{localStorage.setItem("ppr-ev",JSON.stringify(ev))}catch(_){}e.target.reset();drawEv()});
-addEventListener("claude:export",e=>e.detail.setRows("#rows",V.map(v=>({Titolo:v[1],Artista:v[2],Anno:v[3],Durata:v[4],Categoria:CATS.find(c=>c[0]===v[5])[1],"Caricato da":v[6],Link:yt(v[0])}))));
+addEventListener("claude:export",e=>e.detail.setRows("#rows",V.map(v=>({Titolo:v[1],Artista:v[2],Anno:v[3],Durata:v[4],Categoria:(CATS.find(c=>c[0]===v[5])||[,"Shorts"])[1],"Caricato da":v[6],Link:yt(v[0])}))));
 }
 </script>
 </body>
