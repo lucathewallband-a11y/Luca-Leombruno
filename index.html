@@ -66,6 +66,8 @@ section h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
 .c .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c .tx{padding:10px 12px 12px}
 .c h3{font-family:Archivo;font-weight:800;font-size:16px;line-height:1.25}
+.ds{margin:0;color:#ddd;font-size:15px}.ds2{order:2;margin:4px 0 0;color:var(--mut);font-size:13px;line-height:1.35}.c .tx{display:flex;flex-direction:column}.c h3{order:1}
+#mds{color:#ddd;margin:10px 0 0;font-size:15px}
 .c .src{color:var(--mut);font-size:13px;margin-top:4px}
 .big-tag{background:var(--p);color:#fff}
 .band{background:var(--p);color:#fff}
@@ -139,14 +141,14 @@ nav.tab a:hover{color:var(--y)}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video">
  <div class="mbox"><div class="screen" id="mscreen"></div>
-  <div class="row"><a class="btn" id="myt" href="#">Apri su YouTube</a><button class="btn k" id="mclose" type="button">Chiudi</button></div></div>
+  <p id="mds"></p><div class="row"><a class="btn" id="myt" href="#">Apri su YouTube</a><button class="btn k" id="mclose" type="button">Chiudi</button></div></div>
 </div>
 
 <script>
 {
 let V=[];
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
-Promise.all([fetch("contenuti.json").then(r=>r.json()),fetch("banner.json").then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione]).filter(v=>v[0]);start()}).catch(()=>{});
+Promise.all([fetch("contenuti.json").then(r=>r.json()),fetch("banner.json").then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||""]).filter(v=>v[0]);start()}).catch(()=>{});
 const CATS=[["all","Tutto"],["doc","Documentaries"],["making","Making of"],["cribs","Cribs"],["trl","TRL"],["vhs","VHS"]];
 const EMBED=location.protocol==="https:"&&!/claude|anthropic/i.test(location.hostname);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -156,14 +158,14 @@ const $=i=>document.getElementById(i);
 let B=[];
 const ad=i=>{const b=B[i];return b&&/^https:/.test(b.link)?`<a class="ad" href="${esc(b.link)}">${/^https:/.test(b.img||"")?`<img alt="${esc(b.nome||"")}" src="${esc(b.img)}">`:esc(b.nome||"")}</a>`:`<a class="ad" href="#scena">Il tuo banner qui</a>`};
 const start=()=>{
-$("feat").innerHTML=V.slice(0,2).map(v=>`<div class="fc"><a class="screen" href="${yt(v[0])}" data-id="${v[0]}">${thumb(v[0])}<span class="big">${esc(v[2])}</span><span class="play">▶ ${v[4]}</span></a><div class="in"><span class="tag">ON AIR</span><h3>${esc(v[1])}</h3><div class="meta">${esc(v[2])}</div></div></div>`).join("");
+$("feat").innerHTML=V.slice(0,2).map(v=>`<div class="fc"><a class="screen" href="${yt(v[0])}" data-id="${v[0]}">${thumb(v[0])}<span class="big">${esc(v[2])}</span><span class="play">▶ ${v[4]}</span></a><div class="in"><span class="tag">ON AIR</span><h3>${esc(v[1])}</h3><div class="meta">${esc(v[2])}</div><p class="ds">${esc(v[7])}</p></div></div>`).join("");
 const COL={doc:["#111","#ffe500"],making:["#ff2e88","#fff"],cribs:["#ffe500","#111"],trl:["#1d4cff","#fff"],vhs:["#2a2a2a","#ff2e88"]};
-const card=v=>`<a class="c" href="${yt(v[0])}" data-id="${v[0]}"><div class="th" style="--bgc:${COL[v[5]][0]};--fg:${COL[v[5]][1]}">${thumb(v[0])}<div class="yr">${esc(v[2])}</div><span class="du">${v[4]}</span></div><div class="tx"><h3>${esc(v[1].replace(/^(Cribs: |Making the [Vv]ideo: |Making of )/,"").replace(/^./,m=>m.toUpperCase()))}</h3></div></a>`;
+const card=v=>`<a class="c" href="${yt(v[0])}" data-id="${v[0]}"><div class="th" style="--bgc:${COL[v[5]][0]};--fg:${COL[v[5]][1]}">${thumb(v[0])}<div class="yr">${esc(v[2])}</div><span class="du">${v[4]}</span></div><div class="tx"><p class="ds2">${esc(v[7])}</p><h3>${esc(v[1].replace(/^(Cribs: |Making the [Vv]ideo: |Making of )/,"").replace(/^./,m=>m.toUpperCase()))}</h3></div></a>`;
 $("rows").innerHTML=CATS.slice(1).map((c,i)=>(i%2===0?ad(i/2):"")+`<div class="rowh"><h2>${c[1]}</h2><div class="nb"><button type="button" data-r="${c[0]}" data-d="-1" aria-label="Indietro">‹</button><button type="button" data-r="${c[0]}" data-d="1" aria-label="Avanti">›</button></div></div><div class="rail" id="r-${c[0]}">${V.slice(2).filter(v=>v[5]===c[0]).map(card).join("")}</div>`).join("");
 };
 $("rows").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=$("r-"+b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:"smooth"})});
 document.addEventListener("click",e=>{if(!EMBED)return;const a=e.target.closest("[data-id]");if(!a)return;e.preventDefault();const id=a.dataset.id;
-$("mscreen").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;$("myt").href=yt(id);$("modal").classList.add("on")});
+$("mscreen").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;$("myt").href=yt(id);$("mds").textContent=(V.find(v=>v[0]===id)||[])[7]||"";$("modal").classList.add("on")});
 const close=()=>{$("modal").classList.remove("on");$("mscreen").innerHTML=""};
 $("mclose").addEventListener("click",close);$("modal").addEventListener("click",e=>{if(e.target.id==="modal")close()});
 addEventListener("keydown",e=>{if(e.key==="Escape")close()});
