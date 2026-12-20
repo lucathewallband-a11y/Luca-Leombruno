@@ -186,7 +186,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="24";
+const VER="25";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -199,7 +199,7 @@ const $=i=>document.getElementById(i);
 let B=[];
 const ad=i=>{const b=B[i];return b&&/^https:/.test(b.link)?`<a class="ad" href="${esc(b.link)}">${/^https:/.test(b.img||"")?`<img alt="${esc(b.nome||"")}" src="${esc(b.img)}">`:esc(b.nome||"")}</a>`:`<a class="ad" href="#scena">Il tuo banner qui</a>`};
 const start=()=>{
-const fcard=v=>`<div class="fc"><a class="screen" href="${yt(v[0])}" data-id="${v[0]}">${thumb(v[0])}<span class="big">${esc(v[2])}</span><span class="play">▶ ${v[4]}</span></a><div class="in"><span class="tag">ON AIR</span><h3>${esc(v[1])}</h3><div class="meta">${esc(v[2])}</div><p class="ds">${esc(v[7])}</p></div></div>`;const DOCS=V.filter(v=>v[5]==="doc");const drawFeat=all=>{$("feat").innerHTML=(all?DOCS:DOCS.slice(0,3)).map(fcard).join("")+(all||DOCS.length<=3?"":`<button type="button" class="fc more" id="fmore"><b>+${DOCS.length-3}</b><span>Mostra di più</span></button>`);const m=$("fmore");if(m)m.addEventListener("click",()=>{drawFeat(1);$("feat").children[3]?.scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"})})};drawFeat(0);
+const fcard=v=>`<div class="fc"><a class="screen" href="${yt(v[0])}" data-id="${v[0]}">${thumb(v[0])}<span class="big">${esc(v[2])}</span><span class="play">▶ ${v[4]}</span></a><div class="in"><span class="tag">ON AIR</span><h3>${esc(v[1])}</h3><div class="meta">${esc(v[2])}</div><p class="ds">${esc(v[7])}</p></div></div>`;const DOCS=V.filter(v=>v[5]==="doc");const drawFeat=all=>{$("feat").innerHTML=(all?DOCS:DOCS.slice(0,20)).map(fcard).join("")+(all||DOCS.length<=20?"":`<button type="button" class="fc more" id="fmore"><b>+${DOCS.length-20}</b><span>Mostra di più</span></button>`);const m=$("fmore");if(m)m.addEventListener("click",()=>{drawFeat(1);$("feat").children[20]?.scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"})})};drawFeat(0);
 const COL={doc:["#111","#ffe500"],making:["#ff2e88","#fff"],short:["#111","#ffe500"],cribs:["#ffe500","#111"],trl:["#1d4cff","#fff"],vhs:["#2a2a2a","#ff2e88"]};
 const card=v=>`<a class="c" href="${yt(v[0])}" data-id="${v[0]}"><div class="th" style="--bgc:${COL[v[5]][0]};--fg:${COL[v[5]][1]}">${thumb(v[0])}<div class="yr">${esc(v[2])}</div><span class="du">${v[4]}</span></div><div class="tx"><span class="art">${esc(v[2])}</span><p class="ds2">${esc(v[7])}</p><h3>${esc(v[1].replace(/^(Cribs: |Making the [Vv]ideo: |Making of )/,"").replace(/^./,m=>m.toUpperCase()))}</h3></div></a>`;
 const ROWS=[["legends","Legends",v=>v[9].includes("legends")],["italy","Made in Italy",v=>v[9].includes("italy")],...CATS.slice(1).map(c=>[c[0],c[1],v=>v[5]===c[0]])];
