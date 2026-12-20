@@ -55,7 +55,7 @@ section h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
 .rowh{display:flex;justify-content:space-between;align-items:end;margin:22px 0 10px}
 .rowh h2{font-size:clamp(22px,4.5vw,30px);margin:0}
 .nb{display:flex;gap:6px}.nb button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font:700 18px Archivo;cursor:pointer}
-.ad{display:flex;align-items:center;justify-content:center;min-height:90px;margin:22px 0 4px;border:3px dashed var(--ink);border-radius:12px;text-decoration:none;font-weight:800;overflow:hidden}.ad img{width:100%;display:block}
+.ad{display:flex;align-items:center;justify-content:center;min-height:64px;margin:22px 0 4px;border:3px dashed var(--ink);border-radius:12px;text-decoration:none;font-weight:800;overflow:hidden}.ad img{width:100%;display:block}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 .rail .c{flex:0 0 min(72%,260px);scroll-snap-align:start}
 .c{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
@@ -66,7 +66,7 @@ section h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
 .c .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c .tx{padding:10px 12px 12px}
 .c h3{font-family:Archivo;font-weight:800;font-size:17px;line-height:1.25}
-.ds{margin:0;color:#eee;font-size:17px}.ds2{order:2;margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.4}.c .tx{display:flex;flex-direction:column}.c h3{order:1}
+.ds{margin:0;color:#eee;font-size:17px}.ds2{order:2;margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.4}.c .tx{display:flex;flex-direction:column}.c .art{order:0;color:var(--p);font-weight:800;font-size:14px}.c h3{order:1}
 #mds{color:#eee;margin:10px 0 0;font-size:17px}
 .c .src{color:var(--mut);font-size:13px;margin-top:4px}
 .big-tag{background:var(--p);color:#fff}
@@ -80,9 +80,9 @@ form .full{grid-column:1/-1}
 #evlist{display:grid;gap:10px;margin-top:16px}
 .ev{background:#fff;color:var(--k);border-radius:12px;padding:12px 14px}
 .ev b{font-family:"Archivo Black"}
-.spots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.spot{background:var(--y);color:var(--k);border-radius:14px;padding:20px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
-.spot h3{font-size:22px}
+.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.spot{text-decoration:none;background:var(--y);color:var(--k);border-radius:14px;padding:14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.spot h3{font-size:clamp(16px,4vw,22px)}.spot span{font-weight:800;font-size:22px}
 .note{font-size:13px;color:var(--mut)}
 footer{background:var(--k);color:#ddd;padding:24px 0;font-size:15px}
 nav.tab{position:fixed;left:0;right:0;bottom:0;background:var(--k);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
@@ -144,12 +144,12 @@ body.zapping{overflow:hidden}
 <section id="eventi" class="band">
  <div class="wrap">
   <h2>Nights</h2>
-  <div id="evlist"><div class="empty">Nessuna serata. Aggiungi la tua.</div></div>
+  <div id="evlist"><div class="empty">No nights yet. Add yours.</div></div>
   <form id="evform">
-   <input id="evname" required placeholder="Nome" aria-label="Nome della serata">
-   <input id="evcity" required placeholder="Dove" aria-label="Città e locale">
+   <input id="evname" required placeholder="Name" aria-label="Nome della serata">
+   <input id="evcity" required placeholder="Where" aria-label="Città e locale">
    <input id="evdate" type="date" required aria-label="Data">
-      <button class="btn k full" type="submit">+</button>
+      <button class="btn k full" type="submit">Add night</button>
   </form>
   
  </div>
@@ -159,16 +159,16 @@ body.zapping{overflow:hidden}
  <div class="wrap">
   <h2>Scene</h2>
   <div class="spots">
-   <div class="spot"><div><h3>Your night</h3></div><a class="btn k" href="#eventi">Qui</a></div>
-   <div class="spot"><div><h3>Your brand</h3></div><a class="btn k" href="#eventi">Qui</a></div>
-   <div class="spot"><div><h3>Your band</h3></div><a class="btn k" href="#eventi">Qui</a></div>
+   <a class="spot" href="#eventi"><h3>Your night</h3><span>→</span></a>
+   <div class="spot"><h3>Your brand</h3></div>
+   <div class="spot"><h3>Your band</h3></div>
   </div>
  </div>
 </section>
 
 <footer><div class="wrap">Fan made. Video su YouTube.</div></footer>
 
-<nav class="tab"><a href="#home">Home</a><a href="#zap">Zap</a><a href="#archivio">Archive</a><a href="#eventi">Nights</a><a href="#scena">Scene</a></nav>
+<nav class="tab"><a href="#home">Home</a><a href="#zap">Zap</a><a href="#eventi">Nights</a><a href="#scena">Scene</a></nav>
 
 <div id="zap" aria-label="Zapping">
  <div class="zbar"><button type="button" id="snd" aria-pressed="false" aria-label="Audio">🔇</button><a href="#home" aria-label="Spegni">⏻</a></div>
@@ -185,7 +185,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="14";
+const VER="15";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -200,9 +200,9 @@ const ad=i=>{const b=B[i];return b&&/^https:/.test(b.link)?`<a class="ad" href="
 const start=()=>{
 $("feat").innerHTML=V.slice(0,2).map(v=>`<div class="fc"><a class="screen" href="${yt(v[0])}" data-id="${v[0]}">${thumb(v[0])}<span class="big">${esc(v[2])}</span><span class="play">▶ ${v[4]}</span></a><div class="in"><span class="tag">ON AIR</span><h3>${esc(v[1])}</h3><div class="meta">${esc(v[2])}</div><p class="ds">${esc(v[7])}</p></div></div>`).join("");
 const COL={doc:["#111","#ffe500"],making:["#ff2e88","#fff"],short:["#111","#ffe500"],cribs:["#ffe500","#111"],trl:["#1d4cff","#fff"],vhs:["#2a2a2a","#ff2e88"]};
-const card=v=>`<a class="c" href="${yt(v[0])}" data-id="${v[0]}"><div class="th" style="--bgc:${COL[v[5]][0]};--fg:${COL[v[5]][1]}">${thumb(v[0])}<div class="yr">${esc(v[2])}</div><span class="du">${v[4]}</span></div><div class="tx"><p class="ds2">${esc(v[7])}</p><h3>${esc(v[1].replace(/^(Cribs: |Making the [Vv]ideo: |Making of )/,"").replace(/^./,m=>m.toUpperCase()))}</h3></div></a>`;
+const card=v=>`<a class="c" href="${yt(v[0])}" data-id="${v[0]}"><div class="th" style="--bgc:${COL[v[5]][0]};--fg:${COL[v[5]][1]}">${thumb(v[0])}<div class="yr">${esc(v[2])}</div><span class="du">${v[4]}</span></div><div class="tx"><span class="art">${esc(v[2])}</span><p class="ds2">${esc(v[7])}</p><h3>${esc(v[1].replace(/^(Cribs: |Making the [Vv]ideo: |Making of )/,"").replace(/^./,m=>m.toUpperCase()))}</h3></div></a>`;
 const ROWS=[["legends","Legends",v=>v[9].includes("legends")],["italy","Made in Italy",v=>v[9].includes("italy")],...CATS.slice(1).map(c=>[c[0],c[1],v=>v[5]===c[0]])];
-$("rows").innerHTML=ROWS.map((c,i)=>(i%2===0?ad(i/2):"")+`<div class="rowh"><h2>${c[1]}</h2><div class="nb"><button type="button" data-r="${c[0]}" data-d="-1" aria-label="Indietro">‹</button><button type="button" data-r="${c[0]}" data-d="1" aria-label="Avanti">›</button></div></div><div class="rail" id="r-${c[0]}">${V.slice(2).filter(c[2]).map(card).join("")}</div>`).join("");
+$("rows").innerHTML=ROWS.map((c,i)=>(i===2?ad(0):i===5?ad(1):"")+`<div class="rowh"><h2>${c[1]}</h2><div class="nb"><button type="button" data-r="${c[0]}" data-d="-1" aria-label="Indietro">‹</button><button type="button" data-r="${c[0]}" data-d="1" aria-label="Avanti">›</button></div></div><div class="rail" id="r-${c[0]}">${V.slice(2).filter(c[2]).map(card).join("")}</div>`).join("");
 };
 $("rows").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=$("r-"+b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:"smooth"})});
 
