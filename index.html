@@ -98,7 +98,7 @@ nav.tab a:hover{color:var(--y)}
 #zap{position:fixed;inset:0;z-index:8;background:#000;color:#fff;display:none}
 #zap.on{display:block}
 body.zapping{overflow:hidden}
-#remote{position:absolute;z-index:4;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.15s;background:rgba(20,20,20,.88);border:1px solid #333;border-radius:20px;padding:6px;display:grid;grid-template-columns:auto 1fr 1fr auto;gap:6px;width:min(420px,calc(100vw - 24px))}
+#remote{position:absolute;z-index:4;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.15s;background:rgba(20,20,20,.88);border:1px solid #333;border-radius:20px;padding:6px;display:grid;grid-template-columns:1fr;width:min(240px,calc(100vw - 24px))}
 #remote.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #remote button,#remote a{min-height:52px;padding:0 12px;border-radius:14px;border:0;background:#2c2c2c;color:#fff;font:400 24px/1 VT323,monospace;display:grid;place-items:center;text-decoration:none;cursor:pointer}
 #rOff{background:#c0182f!important}#rSnd.on{background:var(--y)!important;color:#111!important}
@@ -172,7 +172,7 @@ body.zapping{overflow:hidden}
 
 <div id="zap" aria-label="Zapping">
  <div class="zbar"><button type="button" id="snd" aria-pressed="false" aria-label="Audio">🔇</button><a href="#home" aria-label="Spegni">⏻</a></div>
- <div id="remote" role="group" aria-label="Telecomando"><a href="#home" id="rOff" aria-label="Spegni">⏻</a><button type="button" id="rUp" aria-label="Canale precedente">CH ▲</button><button type="button" id="rDn" aria-label="Canale successivo">CH ▼</button><button type="button" id="rSnd" aria-label="Audio">🔇</button></div>
+ <div id="remote" role="group" aria-label="Telecomando"><a href="#home" id="rOff">⏻ SPEGNI</a></div>
  <div id="tv"><div id="tvp"></div></div>
  <div id="feed"></div>
  <div id="noise"></div>
@@ -185,7 +185,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="15";
+const VER="16";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -231,10 +231,10 @@ $("feed").addEventListener("scroll",()=>{hide();clearTimeout(st);st=setTimeout((
 addEventListener("resize",()=>{if(cur>=0)place(cur)});
 $("snd").addEventListener("click",()=>{snd=!snd;syncSnd();if(P&&pReady){snd?P.unMute():P.mute();P.playVideo()}});
 let rt=0;const remote=on=>{clearTimeout(rt);$("remote").classList.toggle("on",on);if(on)rt=setTimeout(()=>remote(false),6000)};
-const syncSnd=()=>{$("snd").textContent=snd?"🔊":"🔇";$("snd").classList.toggle("on",snd);$("snd").setAttribute("aria-pressed",snd);$("rSnd").classList.toggle("on",snd);$("rSnd").textContent=snd?"🔊":"🔇"};syncSnd();
+const syncSnd=()=>{$("snd").textContent=snd?"🔊":"🔇";$("snd").classList.toggle("on",snd);$("snd").setAttribute("aria-pressed",snd)};syncSnd();
 $("feed").addEventListener("click",e=>{if(!EMBED){const sl=e.target.closest(".sl");if(sl)location.href=yt(V[order[+sl.dataset.i]][0]);return}if(!e.target.closest(".sl"))return;wake();if(!snd)$("snd").click();remote(!$("remote").classList.contains("on"))});
 const step=d=>{const t=slEl(cur+d);t&&t.scrollIntoView({behavior:"smooth"});remote(true)};
-$("rUp").addEventListener("click",()=>step(-1));$("rDn").addEventListener("click",()=>step(1));$("rSnd").addEventListener("click",()=>{$("snd").click();remote(true)});$("rOff").addEventListener("click",()=>remote(false));
+$("rOff").addEventListener("click",()=>remote(false));
 addEventListener("keydown",e=>{if(!$("zap").classList.contains("on"))return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const t=slEl(cur+(e.key==="ArrowDown"?1:-1));t&&t.scrollIntoView({behavior:"smooth"})}});
 const route=()=>{const on=location.hash==="#zap";$("zap").classList.toggle("on",on);document.body.classList.toggle("zapping",on);
 if(on){if(cur<0)tune(0);else if(EMBED){if(pReady)play(cur);else{pend=cur;loadApi()}}}else{hide();if(P&&pReady)P.pauseVideo()}};
