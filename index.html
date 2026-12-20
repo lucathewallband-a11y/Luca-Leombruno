@@ -109,7 +109,7 @@ nav.tab a:hover{color:var(--y)}
 
 <section id="eventi" class="band">
  <div class="wrap">
-  <h2>Serate</h2>
+  <h2>Nights</h2>
   <div id="evlist"><div class="empty">Nessuna serata. Aggiungi la tua.</div></div>
   <form id="evform">
    <input id="evname" required placeholder="Nome" aria-label="Nome della serata">
@@ -123,11 +123,11 @@ nav.tab a:hover{color:var(--y)}
 
 <section id="scena">
  <div class="wrap">
-  <h2>Scena</h2>
+  <h2>Scene</h2>
   <div class="spots">
-   <div class="spot"><div><h3>La tua serata</h3></div><a class="btn k" href="#eventi">Qui</a></div>
-   <div class="spot"><div><h3>Il tuo brand</h3></div><a class="btn k" href="#eventi">Qui</a></div>
-   <div class="spot"><div><h3>La tua band</h3></div><a class="btn k" href="#eventi">Qui</a></div>
+   <div class="spot"><div><h3>Your night</h3></div><a class="btn k" href="#eventi">Qui</a></div>
+   <div class="spot"><div><h3>Your brand</h3></div><a class="btn k" href="#eventi">Qui</a></div>
+   <div class="spot"><div><h3>Your band</h3></div><a class="btn k" href="#eventi">Qui</a></div>
   </div>
   <a class="btn" style="margin-top:20px" href="https://www.youtube.com/@lucathewall/shorts">▶ Short</a>
  </div>
@@ -135,7 +135,7 @@ nav.tab a:hover{color:var(--y)}
 
 <footer><div class="wrap">Fan made. Video su YouTube.</div></footer>
 
-<nav class="tab"><a href="#home">Home</a><a href="#archivio">Archivio</a><a href="#eventi">Serate</a><a href="#scena">Scena</a></nav>
+<nav class="tab"><a href="#home">Home</a><a href="#archivio">Archive</a><a href="#eventi">Nights</a><a href="#scena">Scene</a></nav>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video">
  <div class="mbox"><div class="screen" id="mscreen"></div>
@@ -147,7 +147,7 @@ nav.tab a:hover{color:var(--y)}
 let V=[];
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json").then(r=>r.json()),fetch("banner.json").then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione]).filter(v=>v[0]);start()}).catch(()=>{});
-const CATS=[["all","Tutto"],["doc","Documentari"],["making","Making of"],["cribs","Cribs"],["trl","TRL"],["vhs","VHS"]];
+const CATS=[["all","Tutto"],["doc","Documentaries"],["making","Making of"],["cribs","Cribs"],["trl","TRL"],["vhs","VHS"]];
 const EMBED=location.protocol==="https:"&&!/claude|anthropic/i.test(location.hostname);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yt=id=>"https://www.youtube.com/watch?v="+id;
