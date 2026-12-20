@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zap!</title>
+<title>Zap</title>
 <meta name="claude:search" content="Prototipo di app per telefono che raccoglie in un archivio la TV musicale dei primi anni 2000 caricata su YouTube: documentari, making of dei video, Cribs, TRL e lunghe registrazioni da VHS. Ha filtri per categoria, una sezione per serate ed eventi della scena italiana e spazi gratuiti per organizzatori e brand. Grafica gialla e nera con accenti rosa, stile copertina di VHS.">
 <meta name="theme-color" content="#ffe500">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="zap-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Zap!">
+<meta name="apple-mobile-web-app-title" content="Zap">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -129,7 +129,7 @@ body.zapping{overflow:hidden}
 <body>
 <header id="home">
  <div class="wrap">
-  <div class="top"><div class="logo"><b>ZAP</b><span style="color:var(--p,#ff2e88)">!</span></div><div class="rec"><i></i>REC</div></div>
+  <div class="top"><div class="logo"><b>ZAP</b></div><div class="rec"><i></i>REC</div></div>
   <div class="hero">
       <a class="zapgo" href="#zap"><span>▶ ZAP</span></a>
    <div class="feat" id="feat"></div>
@@ -186,7 +186,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="20";
+const VER="21";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
