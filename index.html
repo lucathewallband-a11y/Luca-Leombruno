@@ -102,11 +102,11 @@ body.zapping{overflow:hidden}
 #remote.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #remote button,#remote a{min-height:52px;padding:0 12px;border-radius:14px;border:0;background:#2c2c2c;color:#fff;font:400 24px/1 VT323,monospace;display:grid;place-items:center;text-decoration:none;cursor:pointer}
 #rOff{background:#c0182f!important}#rSnd.on{background:var(--y)!important;color:#111!important}
-.sl .info{transition:bottom .15s,opacity .4s}.osd{transition:opacity .4s}#zap.calm .sl.live .info,#zap.calm #ch{opacity:0}#ch{left:50%;transform:translateX(-50%);z-index:2;pointer-events:none}#zap.rc .sl .info{bottom:calc(84px + env(safe-area-inset-bottom))}
+.sl .info{transition:bottom .15s,opacity .4s}.osd{transition:opacity .4s}#zap.calm .sl.live .info,#remote{display:none!important}#pz{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:400 64px/1 VT323,monospace;color:#fff;text-shadow:0 0 12px #000;opacity:0;pointer-events:none}#pz.on{animation:pz .9s ease-out}@keyframes pz{0%{opacity:1}70%{opacity:1}100%{opacity:0}}#zap.calm #ch{opacity:0}#ch{top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2;pointer-events:none}#zap.rc .sl .info{bottom:calc(84px + env(safe-area-inset-bottom))}
 #tv{position:fixed;z-index:0;opacity:0;pointer-events:none;background:#000;transition:opacity .15s}#tv iframe{width:100%;height:100%;border:0}
 .sl.live .vid{background:transparent}.sl.live .vid>*{visibility:hidden}
 #feed{position:relative;z-index:1;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}#feed::-webkit-scrollbar{display:none}
-.sl{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(70px + env(safe-area-inset-top)) 0 calc(150px + env(safe-area-inset-bottom))}
+.sl{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(106px + env(safe-area-inset-top)) 0 calc(150px + env(safe-area-inset-bottom))}
 .sl.v .vid{aspect-ratio:9/16;height:100%;width:auto;margin:0 auto;max-width:100%}.sl.v{padding:0}.sl.v .info{text-shadow:0 1px 4px #000}
 .sl .vid{width:100%;aspect-ratio:16/9;background:#111;position:relative;display:grid;place-items:center}
 .sl .vid iframe,.sl .vid img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
@@ -173,7 +173,7 @@ body.zapping{overflow:hidden}
 <div id="zap" aria-label="Zapping">
  <div class="zbar"><button type="button" id="snd" aria-pressed="false" aria-label="Audio">🔇</button><a href="#home" aria-label="Spegni">⏻</a></div>
  <div id="ch" class="osd" aria-hidden="true"></div>
- <div id="remote" role="group" aria-label="Telecomando"><a href="#home" id="rOff">⏻ SPEGNI</a></div>
+ <div id="remote" hidden><a href="#home" id="rOff"></a></div><div id="pz" aria-hidden="true"></div>
  <div id="tv"><div id="tvp"></div></div>
  <div id="feed"></div>
  <div id="noise"></div>
@@ -186,7 +186,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="25";
+const VER="26";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -233,7 +233,7 @@ addEventListener("resize",()=>{if(cur>=0)place(cur)});
 $("snd").addEventListener("click",()=>{snd=!snd;syncSnd();if(P&&pReady){snd?P.unMute():P.mute();P.playVideo()}});
 let rt=0;const remote=on=>{clearTimeout(rt);$("remote").classList.toggle("on",on);if(on)rt=setTimeout(()=>remote(false),6000)};
 const syncSnd=()=>{$("snd").textContent=snd?"🔊":"🔇";$("snd").classList.toggle("on",snd);$("snd").setAttribute("aria-pressed",snd)};syncSnd();
-$("feed").addEventListener("click",e=>{if(!EMBED){const sl=e.target.closest(".sl");if(sl)location.href=yt(V[order[+sl.dataset.i]][0]);return}if(!e.target.closest(".sl"))return;wake();if(!snd)$("snd").click();remote(!$("remote").classList.contains("on"))});
+$("feed").addEventListener("click",e=>{if(!EMBED){const sl=e.target.closest(".sl");if(sl)location.href=yt(V[order[+sl.dataset.i]][0]);return}if(!e.target.closest(".sl"))return;wake();if(!snd){$("snd").click();return}if(P&&pReady){const pl=P.getPlayerState()===1;pl?P.pauseVideo():P.playVideo();const k=$("pz");k.textContent=pl?"❚❚":"▶";k.classList.remove("on");void k.offsetWidth;k.classList.add("on")}});
 const step=d=>{const t=slEl(cur+d);t&&t.scrollIntoView({behavior:"smooth"});remote(true)};
 $("rOff").addEventListener("click",()=>remote(false));
 addEventListener("keydown",e=>{if(!$("zap").classList.contains("on"))return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const t=slEl(cur+(e.key==="ArrowDown"?1:-1));t&&t.scrollIntoView({behavior:"smooth"})}});
