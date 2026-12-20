@@ -94,6 +94,7 @@ nav.tab a:hover{color:var(--y)}
 .mbox .screen{border-radius:12px;overflow:hidden}
 .mbox .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 
+.zapgo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--k);color:var(--y);text-decoration:none;border-radius:14px;padding:16px 20px;margin-bottom:14px;min-height:64px}.zapgo span{font:400 40px/1 VT323,monospace;color:#3f6;text-shadow:0 0 8px #3f6}.zapgo small{color:#fff;font-weight:800;font-size:14px}
 #zap{position:fixed;inset:0;z-index:8;background:#000;color:#fff;display:none}
 #zap.on{display:block}
 body.zapping{overflow:hidden}
@@ -123,7 +124,8 @@ body.zapping{overflow:hidden}
  <div class="wrap">
   <div class="top"><div class="logo"><b>REW</b>IND</div><div class="rec"><i></i>REC</div></div>
   <div class="hero">
-      <div class="feat" id="feat"></div>
+      <a class="zapgo" href="#zap"><span>▶ ZAP</span><small>Scorri e cambia canale</small></a>
+   <div class="feat" id="feat"></div>
   </div>
  </div>
 </header>
@@ -160,7 +162,7 @@ body.zapping{overflow:hidden}
 
 <footer><div class="wrap">Fan made. Video su YouTube.</div></footer>
 
-<nav class="tab"><a href="#zap">Zap</a><a href="#home">Home</a><a href="#archivio">Archive</a><a href="#eventi">Nights</a><a href="#scena">Scene</a></nav>
+<nav class="tab"><a href="#home">Home</a><a href="#zap">Zap</a><a href="#archivio">Archive</a><a href="#eventi">Nights</a><a href="#scena">Scene</a></nav>
 
 <div id="zap" aria-label="Zapping">
  <div class="zbar"><button type="button" id="snd" aria-pressed="false">🔇</button><a href="#home">Archive</a></div>
@@ -212,7 +214,7 @@ f.addEventListener("load",()=>{if(snd)setTimeout(()=>post("unMute",n),900)});box
 $("snd").addEventListener("click",()=>{snd=!snd;$("snd").textContent=snd?"🔊":"🔇";$("snd").classList.toggle("on",snd);$("snd").setAttribute("aria-pressed",snd);post(snd?"unMute":"mute",cur);post("playVideo",cur)});
 $("feed").addEventListener("click",e=>{if(!EMBED){const sl=e.target.closest(".sl");if(sl)location.href=yt(V[order[+sl.dataset.i]][0]);return}if(e.target.closest(".vid")||e.target.closest(".info")){if(!snd)$("snd").click();}});
 addEventListener("keydown",e=>{if(!$("zap").classList.contains("on"))return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const t=$("feed").querySelector(`[data-i="${cur+(e.key==="ArrowDown"?1:-1)}"]`);t&&t.scrollIntoView({behavior:"smooth"})}});
-const route=()=>{const on=!location.hash||location.hash==="#zap";$("zap").classList.toggle("on",on);document.body.classList.toggle("zapping",on);
+const route=()=>{const on=location.hash==="#zap";$("zap").classList.toggle("on",on);document.body.classList.toggle("zapping",on);
 if(on){const c=cur;cur=-1;tune(c<0?0:c)}else{const f=$("feed").querySelector(`[data-i="${cur}"] iframe`);f&&f.remove()}};
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{if(!EMBED)return;const a=e.target.closest("[data-id]");if(!a)return;e.preventDefault();const id=a.dataset.id;
