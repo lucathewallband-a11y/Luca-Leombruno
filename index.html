@@ -186,7 +186,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="18";
+const VER="19";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -217,7 +217,7 @@ const batch=()=>sh(V.map((_,i)=>i).filter(i=>V[i][5]==="short"));
 const slide=(k,n)=>{const v=V[k];return `<section class="sl${v[5]==="short"?" v":""}" data-i="${n}"><div class="vid">${thumb(v[0])}<span class="nm">${esc(v[2])}</span></div><div class="info"><h3>${esc(v[1])}</h3><div class="a">${esc(v[2])}</div><p>${esc(v[7])}</p></div></section>`};
 const addSlides=(ks,from)=>{$("feed").insertAdjacentHTML("beforeend",ks.map((k,j)=>slide(k,from+j)).join(""));$("feed").querySelectorAll(".sl:not([data-o])").forEach(el=>{el.dataset.o=1;io.observe(el)})};
 const buildZap=()=>{io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)tune(+e.target.dataset.i)}),{root:$("feed"),threshold:[.6]});
-order=batch();$("feed").innerHTML="";addSlides(order,0)};
+order=batch().slice(0,40);$("feed").innerHTML="";addSlides(order,0)};
 const slEl=n=>$("feed").querySelector(`[data-i="${n}"]`);
 const place=n=>{const el=slEl(n);if(!el)return;const r=el.querySelector(".vid").getBoundingClientRect(),t=$("tv").style;t.left=r.left+"px";t.top=r.top+"px";t.width=r.width+"px";t.height=r.height+"px"};
 let ct=0;const wake=()=>{$("zap").classList.remove("calm");clearTimeout(ct);ct=setTimeout(()=>$("zap").classList.add("calm"),4000)};
@@ -226,7 +226,7 @@ const hide=()=>{$("tv").style.opacity=0;$("feed").querySelectorAll(".sl.live").f
 const play=n=>{const v=V[order[n]];P.loadVideoById({videoId:v[0],startSeconds:startAt(v)});snd?P.unMute():P.mute();show(n)};
 const loadApi=()=>{if(apiLoaded)return;apiLoaded=true;window.onYouTubeIframeAPIReady=()=>{P=new YT.Player("tvp",{host:"https://www.youtube-nocookie.com",width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,playsinline:1,controls:0,rel:0,modestbranding:1,iv_load_policy:3},events:{onReady:()=>{pReady=true;P.mute();if(pend!=null){const p=pend;pend=null;play(p)}}}})};const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)};
 const tune=n=>{if(n===cur)return;cur=n;const z=$("noise");z.classList.add("on");setTimeout(()=>z.classList.remove("on"),180);
-if(n>=order.length-3){const add=batch(),from=order.length;order.push(...add);addSlides(add,from)}
+if(n>=order.length-3){const add=batch().slice(0,40),from=order.length;order.push(...add);addSlides(add,from)}
 if(!EMBED||!$("zap").classList.contains("on"))return;if(!pReady){pend=n;loadApi();return}play(n)};
 $("feed").addEventListener("scroll",()=>{hide();clearTimeout(st);st=setTimeout(()=>{if(pReady&&cur>=0&&$("zap").classList.contains("on"))show(cur)},200)},{passive:true});
 addEventListener("resize",()=>{if(cur>=0)place(cur)});
