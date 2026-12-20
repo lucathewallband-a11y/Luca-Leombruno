@@ -94,7 +94,7 @@ nav.tab a:hover{color:var(--y)}
 .mbox .screen{border-radius:12px;overflow:hidden}
 .mbox .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 
-.zapgo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--k);color:var(--y);text-decoration:none;border-radius:14px;padding:16px 20px;margin-bottom:14px;min-height:64px}.zapgo span{font:400 40px/1 VT323,monospace;color:#3f6;text-shadow:0 0 8px #3f6}.zapgo small{color:#fff;font-weight:800;font-size:14px}
+.zapgo{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--k);color:var(--y);text-decoration:none;border-radius:14px;padding:16px 20px;margin-bottom:14px;min-height:64px}.zapgo span{font:400 40px/1 VT323,monospace;color:#3f6;text-shadow:0 0 8px #3f6}.zapgo small{color:#fff;font-weight:800;font-size:14px}
 #zap{position:fixed;inset:0;z-index:8;background:#000;color:#fff;display:none}
 #zap.on{display:block}
 body.zapping{overflow:hidden}
@@ -130,7 +130,7 @@ body.zapping{overflow:hidden}
  <div class="wrap">
   <div class="top"><div class="logo"><b>REW</b>IND</div><div class="rec"><i></i>REC</div></div>
   <div class="hero">
-      <a class="zapgo" href="#zap"><span>▶ ZAP</span><small>Scorri e cambia canale</small></a>
+      <a class="zapgo" href="#zap"><span>▶ ZAP</span></a>
    <div class="feat" id="feat"></div>
   </div>
  </div>
@@ -162,7 +162,6 @@ body.zapping{overflow:hidden}
    <div class="spot"><div><h3>Your brand</h3></div><a class="btn k" href="#eventi">Qui</a></div>
    <div class="spot"><div><h3>Your band</h3></div><a class="btn k" href="#eventi">Qui</a></div>
   </div>
-  <a class="btn" style="margin-top:20px" href="https://www.youtube.com/@lucathewall/shorts">▶ Short</a>
  </div>
 </section>
 
@@ -185,7 +184,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="9";
+const VER="10";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const idOf=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -213,7 +212,7 @@ const noiseUrl=(()=>{const c=document.createElement("canvas");c.width=c.height=2
 $("noise").style.backgroundImage=`url(${noiseUrl})`;
 const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const batch=()=>{const L=sh(V.map((_,i)=>i).filter(i=>V[i][5]!=="short")),S=sh(V.map((_,i)=>i).filter(i=>V[i][5]==="short")),o=[];while(L.length||S.length){if(S.length)o.push(S.shift());if(L.length)o.push(L.shift());if(L.length)o.push(L.shift())}return o};
-const slide=(k,n)=>{const v=V[k];return `<section class="sl${v[5]==="short"?" v":""}" data-i="${n}"><div class="osd">CH ${String(n%99+1).padStart(2,"0")}</div><div class="vid">${thumb(v[0])}<span class="nm">${esc(v[2])}</span></div><div class="info"><h3>${esc(v[1])}</h3><div class="a">${esc(v[2])}</div><p>${esc(v[7])}</p></div>${n===0?'<div class="hint">↑ scorri per cambiare canale</div>':""}</section>`};
+const slide=(k,n)=>{const v=V[k];return `<section class="sl${v[5]==="short"?" v":""}" data-i="${n}"><div class="osd">CH ${String(n%99+1).padStart(2,"0")}</div><div class="vid">${thumb(v[0])}<span class="nm">${esc(v[2])}</span></div><div class="info"><h3>${esc(v[1])}</h3><div class="a">${esc(v[2])}</div><p>${esc(v[7])}</p></div></section>`};
 const addSlides=(ks,from)=>{$("feed").insertAdjacentHTML("beforeend",ks.map((k,j)=>slide(k,from+j)).join(""));$("feed").querySelectorAll(".sl:not([data-o])").forEach(el=>{el.dataset.o=1;io.observe(el)})};
 const buildZap=()=>{io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)tune(+e.target.dataset.i)}),{root:$("feed"),threshold:[.6]});
 order=[0,...batch().filter(i=>i!==0)];$("feed").innerHTML="";addSlides(order,0)};
