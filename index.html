@@ -321,6 +321,37 @@ body.zapping{overflow:hidden}
 .zapgo:hover .zgt{animation-duration:20s}
 .zapgo:active span{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.zgt,.zapgo span{animation:none}}
+/* v90 Diary stile Netflix, identità 97-06 (polaroid, cassetta, CD, contatore) */
+#tu,#pub{--skc:#5a4b2a;background:#141414!important;color:#fff;padding-top:0}
+#tu.sk1,#pub.sk1{--skc:#1f3a7a}#tu.sk2,#pub.sk2{--skc:#b0466f}#tu.sk3,#pub.sk3{--skc:#4c573b}#tu.sk4,#pub.sk4{--skc:#2c4a73}
+#tu .pg,#pub .pg{padding:0}
+#tu .dtop{padding:calc(14px + env(safe-area-inset-top)) 16px 0;position:relative;z-index:2}
+#tu .me,#pub .me{margin:0;padding:calc(56px + env(safe-area-inset-top)) 16px 22px;margin-top:calc(-56px - env(safe-area-inset-top));background:linear-gradient(var(--skc),#141414);display:flex;align-items:center;gap:18px}
+#tu #tname,#pub .pn{font:800 28px/1.1 Archivo,sans-serif;color:#fff!important;letter-spacing:-.4px}
+#tu .mood,#pub .mood{color:#d6d6d6!important;font-size:21px}
+#tu .acc,#tu .casw,#tu .cnt,#tu .cd,#pub .casw,#pub .cnt{margin-left:16px;margin-right:16px}
+#tu .acc{background:#222;box-shadow:none;border-radius:8px}
+#tu .cnt .lbl,#pub .cnt .lbl,#pub .vis,#tu .vis{color:#bbb!important}
+#tu .cd{color:#fff}#tu .cd .lab{font:800 18px Archivo,sans-serif;letter-spacing:1px}
+#tu .cd .disc i{background:#141414}
+#tu .hand,#pub .hand{font:800 20px/1.2 Archivo,sans-serif;color:#fff;letter-spacing:-.2px;margin:30px 16px 10px;display:flex;align-items:center;gap:8px}
+#tu .hand small,#pub .hand small{font:600 13px Archivo,sans-serif;color:#9a9a9a!important;margin:0}
+#tu .catb{margin-left:auto;background:none;color:#9a9a9a;padding:0;min-height:0;font:700 14px Archivo,sans-serif}
+#tu .catb:after{content:" ›"}
+#tu .top8,#pub .top8,#tu .album,#pub .album,#tu .fgrid{display:flex!important;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0!important;padding:4px 16px 8px;scroll-snap-type:x mandatory}
+#tu .top8::-webkit-scrollbar,#tu .album::-webkit-scrollbar,#tu .fgrid::-webkit-scrollbar,#pub .top8::-webkit-scrollbar,#pub .album::-webkit-scrollbar{display:none}
+#tu .top8>*,#pub .top8>*{flex:0 0 34%;scroll-snap-align:start}
+#tu .album>*,#pub .album>*{flex:0 0 27%;scroll-snap-align:start}
+#tu .fgrid>*{flex:0 0 42%;scroll-snap-align:start}
+#tu .fig,#pub .fig{background:#222;color:#fff;box-shadow:none;border-radius:6px}
+#tu .fig b,#pub .fig b{color:#ddd}
+#tu .slot,#pub .slot{border:1px dashed #444!important;color:#555!important;background:#1b1b1b;border-radius:6px}
+#tu .fgrid .c{background:transparent!important;color:#fff!important}#tu .fgrid .c h3{color:#fff!important;font-size:14px}#tu .fgrid .c .ds2{display:none}#tu .fgrid .c .th{border-radius:6px;overflow:hidden;padding:0}#tu .fgrid .c .tx{padding:6px 2px 0}#tu .fgrid .c .art{color:#9a9a9a;font-size:12px}
+#tu .empty,#pub .empty{font:600 14px Archivo,sans-serif;color:#9a9a9a!important;border:1px dashed #444!important;border-radius:8px;margin:0 16px!important;padding:16px;flex:1 0 calc(100% - 32px);text-align:center}
+#tu .gout{background:rgba(255,255,255,.12);color:#fff;border:0}
+#pub .x.hbtn{z-index:3}
+#tu .album,#pub .album,#tu .top8,#pub .top8,#tu .fgrid{padding-left:16px!important;padding-right:16px!important;scroll-padding-left:16px}
+#tu .empty,#pub .empty{margin:0!important;flex:1 0 100%}
 </style>
 </head>
 <body>
@@ -423,7 +454,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="89";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
+const VER="90";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[],x.genere||"",+x.views||0,+x.mese||0]).filter(v=>v[0]);start();buildZap();route();if(EMBED)setTimeout(()=>{if(!apiLoaded)loadApi()},700)}).catch(()=>{});
