@@ -197,7 +197,7 @@ body.zapping{overflow:hidden}
 .fig .fi{aspect-ratio:1/1}
 .zsrc{position:absolute;z-index:6;top:calc(14px + env(safe-area-inset-top));left:12px;display:flex;border-radius:999px;overflow:hidden;border:1px solid rgba(0,0,0,.6);box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5)}.zsrc[hidden]{display:none}.zsrc button{border:0;min-height:40px;padding:0 12px;font:800 13px Archivo,sans-serif;color:#ddd;background:linear-gradient(#6a6a6a,#2b2b2b 55%,#111);cursor:pointer}.zsrc button.on{color:#111;background:linear-gradient(#fff6a0,#ffe600 55%,#d9b800)}
 .yrs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 12px;padding:2px 0}.yrs::-webkit-scrollbar{display:none}.yrs button{flex:none;min-height:40px;padding:0 14px;border-radius:8px;border:2px solid #111;background:#111;color:#39ff6a;font:22px/1 VT323,monospace;letter-spacing:1px;cursor:pointer}.yrs button.on{opacity:1;background:#111;color:var(--y);box-shadow:0 0 0 2px var(--y),0 0 12px rgba(255,230,0,.5)}
-#tv{overflow:hidden}#tv iframe:not(#ttf){position:absolute;left:0;top:-90px;width:100%;height:calc(100% + 180px)}
+#tv{overflow:hidden}#tv iframe:not(#ttf){position:absolute;left:0;top:-150px;width:100%;height:calc(100% + 300px)}
 </style>
 </head>
 <body>
@@ -294,7 +294,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="59";document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
+const VER="60";document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
