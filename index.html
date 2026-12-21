@@ -195,6 +195,7 @@ body.zapping{overflow:hidden}
 @media(min-aspect-ratio:3/4){#zfav{right:calc(50% - 28.125vh - 76px)}.sl.v .info{left:calc(50% - 28.125vh + 16px);right:calc(50% - 28.125vh + 76px)}}
 .cat .fig:not(.own)::after{content:"+";position:absolute;top:4px;right:4px;background:#111;color:#fff;width:20px;height:20px;border-radius:50%;font:800 14px/20px Archivo}.cat .fig.own{box-shadow:0 0 0 3px var(--p),0 2px 6px rgba(0,0,0,.25)}.adone{display:flex;justify-content:center;position:sticky;bottom:0;margin-top:12px;width:100%;box-shadow:0 -6px 14px #fff}
 .fig .fi{aspect-ratio:1/1}
+.zsrc{position:absolute;z-index:6;top:calc(14px + env(safe-area-inset-top));left:12px;display:flex;border-radius:999px;overflow:hidden;border:1px solid rgba(0,0,0,.6);box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5)}.zsrc[hidden]{display:none}.zsrc button{border:0;min-height:40px;padding:0 12px;font:800 13px Archivo,sans-serif;color:#ddd;background:linear-gradient(#6a6a6a,#2b2b2b 55%,#111);cursor:pointer}.zsrc button.on{color:#111;background:linear-gradient(#fff6a0,#ffe600 55%,#d9b800)}
 </style>
 </head>
 <body>
@@ -202,7 +203,7 @@ body.zapping{overflow:hidden}
  <div class="wrap">
   <div class="top"><div class="logo"><b>ZAP</b></div><div class="tr"><a id="login" href="#diary" aria-label="Accedi">Entra</a><div class="rec"><i></i>REC</div></div></div>
   <div class="hero">
-      <a class="zapgo" href="#zap"><span>▶ ZAP</span></a>
+      <a class="zapgo" href="#zap"><span>▶ ZAPPING</span></a>
    <div class="cw" id="cw" hidden role="button" tabindex="0"><div class="cwp">▶</div><div class="cwi"><b>Continua a guardare</b><span class="cwt"></span><span class="cwa"></span><div class="cwbar"><i></i></div></div><button type="button" class="cwx" aria-label="Rimuovi">×</button></div>
    <div class="zappers" id="zappers" hidden><h2>Top Zappers</h2><div class="zrail" id="zrail"></div></div>
    <div class="feat" id="feat"></div>
@@ -276,7 +277,7 @@ body.zapping{overflow:hidden}
 <div class="sheet" id="apick" hidden><div class="sbox tall"><div class="shd"><b>Scegli le tue figurine <small id="acat"></small></b><button type="button" class="sx" data-close="apick" aria-label="Chiudi">×</button></div><input id="aq" placeholder="Cerca" autocomplete="off" aria-label="Cerca artista"><div class="album cat" id="alist"></div><button type="button" class="btn full adone" data-close="apick">Fatto</button></div></div>
 <div class="sheet" id="asheet" hidden><div class="sbox"><div class="shd"><b id="asn"></b><button type="button" class="sx" data-close="asheet" aria-label="Chiudi">×</button></div><div id="asv"></div><button class="btn" id="aadd" type="button" hidden>Attacca all'album</button><button class="btn k" id="arem" type="button" hidden>Togli dall'album</button></div></div>
 <div id="zap" aria-label="Zapping">
- <button type="button" id="zfav" aria-pressed="false" aria-label="Mi piace">♡</button><div class="zbar"><button type="button" id="snd" aria-pressed="false" aria-label="Audio">🔇</button><a href="#home" class="off" aria-label="Spegni">⏻ SPEGNI</a></div>
+ <div class="zsrc" id="zsrc" role="group" aria-label="Sorgente"><button type="button" data-src="yt">YouTube</button><button type="button" data-src="tt">TikTok</button></div><button type="button" id="zfav" aria-pressed="false" aria-label="Mi piace">♡</button><div class="zbar"><button type="button" id="snd" aria-pressed="false" aria-label="Audio">🔇</button><a href="#home" class="off" aria-label="Spegni">⏻ SPEGNI</a></div>
  <div id="ch" class="osd" aria-hidden="true"></div>
  <div id="remote" hidden><a href="#home" id="rOff"></a></div><div id="pz" aria-hidden="true"></div><div class="hint" id="zhint" hidden aria-hidden="true">︿</div>
  <div id="tv"><div id="tvp"></div><iframe id="ttf" hidden allow="autoplay; encrypted-media; fullscreen" title="TikTok"></iframe></div>
@@ -291,7 +292,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="53";document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG")t.style.visibility="hidden"},true);
+const VER="54";document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG")t.style.visibility="hidden"},true);
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -318,11 +319,13 @@ const startAt=v=>v[8]!==""&&v[8]!=null?+v[8]:(v[5]==="short"?0:Math.min(90,Math.
 const noiseUrl=(()=>{const c=document.createElement("canvas");c.width=c.height=200;const x=c.getContext("2d"),d=x.createImageData(200,200);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c.toDataURL()})();
 $("noise").style.backgroundImage=`url(${noiseUrl})`;
 const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let myMode=false,builtMode=null;const batch=()=>{if(myMode){const m=fav.map(id=>V.findIndex(v=>v[0]===id&&v[5]==="short")).filter(i=>i>=0);if(m.length)return sh(m)}return sh(V.map((_,i)=>i).filter(i=>V[i][5]==="short"))};
+let myMode=false,builtMode=null;const batch=()=>{if(myMode){const m=fav.map(id=>V.findIndex(v=>v[0]===id&&v[5]==="short")).filter(i=>i>=0);if(m.length)return sh(m)}return sh(V.map((_,i)=>i).filter(i=>V[i][5]==="short"&&(zsrc==="tt")===V[i][0].startsWith("tt:")))};let zsrc=localStorage.getItem("zap-src")==="tt"?"tt":"yt";
 const slide=(k,n)=>{const v=V[k];return `<section class="sl${v[5]==="short"?" v":""}" data-i="${n}"><div class="vid">${thumb(v[0])}<span class="nm">${esc(v[2])}</span></div><div class="info"><h3>${esc(v[1])}</h3><div class="a">${esc(v[2])}</div>${v[7]?`<p>${esc(v[7])}</p>`:""}</div></section>`};
 const addSlides=(ks,from)=>{$("feed").insertAdjacentHTML("beforeend",ks.map((k,j)=>slide(k,from+j)).join(""));$("feed").querySelectorAll(".sl:not([data-o])").forEach(el=>{el.dataset.o=1;io.observe(el)})};
 const buildZap=()=>{io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)tune(+e.target.dataset.i)}),{root:$("feed"),threshold:[.6]});
-builtMode=myMode;{let zr=null;try{zr=JSON.parse(localStorage.getItem("zap-zr")||"null")}catch(_){}const zi=zr&&!myMode?V.findIndex(v=>v[0]===zr.id&&v[5]==="short"):-1;const b=batch();order=(zi>=0?[zi,...b.filter(i=>i!==zi)]:b).slice(0,40);zrStart=zi>=0?zr.t:null}$("feed").innerHTML="";addSlides(order,0)};
+drawSrc();builtMode=myMode;{let zr=null;try{zr=JSON.parse(localStorage.getItem("zap-zr")||"null")}catch(_){}const zi=zr&&!myMode?V.findIndex(v=>v[0]===zr.id&&v[5]==="short"&&(zsrc==="tt")===v[0].startsWith("tt:")):-1;const b=batch();order=(zi>=0?[zi,...b.filter(i=>i!==zi)]:b).slice(0,40);zrStart=zi>=0?zr.t:null}$("feed").innerHTML="";addSlides(order,0)};
+const drawSrc=()=>{document.querySelectorAll("#zsrc button").forEach(b=>b.classList.toggle("on",b.dataset.src===zsrc));$("zsrc").hidden=myMode};
+$("zsrc").addEventListener("click",e=>{const b=e.target.closest("[data-src]");e.stopPropagation();if(!b||b.dataset.src===zsrc)return;zsrc=b.dataset.src;localStorage.setItem("zap-src",zsrc);drawSrc();saveZR();hide();ttOff();cur=-1;order=[];buildZap();$("feed").scrollTop=0;tune(0)});
 const slEl=n=>$("feed").querySelector(`[data-i="${n}"]`);
 const place=n=>{const el=slEl(n);if(!el)return;const r=el.querySelector(".vid").getBoundingClientRect(),t=$("tv").style;t.left=r.left+"px";t.top=r.top+"px";t.width=r.width+"px";t.height=r.height+"px"};
 let ct=0;const wake=()=>{$("zap").classList.remove("calm");clearTimeout(ct);ct=setTimeout(()=>$("zap").classList.add("calm"),4000)};
