@@ -279,16 +279,44 @@ body.zapping{overflow:hidden}
 .schips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px}
 .schips button{border:1px solid #444;background:#1b1b1b;color:#fff;border-radius:999px;padding:9px 14px;font:600 14px Archivo,sans-serif;cursor:pointer}
 #srp .c{color:#fff;background:transparent}#srp .c .th{border-radius:6px;overflow:hidden;padding:0}#srp .c .tx{padding:6px 2px 0}#srp .c .ds2{display:none}#srp .c h3{color:#fff;font-size:14px}#srp .c .art{color:#9a9a9a;font-size:12px}
+/* v84 Netflix: ricerca in cima, Zapping, banner */
+.top{gap:10px}
+.hs{flex:1;position:relative;display:flex;align-items:center;gap:8px;height:38px;max-width:520px;margin:0 4px;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.08);border:2px solid #111;color:#111}
+.hs:focus-within{background:#fff}
+.hs input{flex:1;min-width:0;border:0;background:none;outline:none;font:700 15px Archivo,sans-serif;color:#111;height:100%;padding:0}
+.hs input::placeholder{color:#333}
+.hs input::-webkit-search-cancel-button{display:none}
+#hdrop{position:absolute;z-index:30;top:calc(100% + 8px);left:-60px;right:-70px;max-height:70vh;overflow-y:auto;background:#141414;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5);padding:6px}
+@media(min-width:700px){#hdrop{left:0;right:0}}
+.hr{display:flex;gap:10px;align-items:center;padding:6px;border-radius:8px;text-decoration:none;color:#fff}
+.hr:hover,.hr:focus{background:#2a2a2a}
+.hi{flex:none;width:86px;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:#2a2a2a}
+.hi img{width:100%;height:100%;object-fit:cover;display:block}
+.ht{display:flex;flex-direction:column;min-width:0}
+.ht b{font:800 14px/1.25 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht small{font:600 12px/1.3 Archivo,sans-serif;color:#9a9a9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hall{display:block;width:100%;margin-top:4px;padding:12px;border:0;border-radius:8px;background:#2a2a2a;color:#fff;font:800 14px Archivo,sans-serif;cursor:pointer}
+.hno{padding:14px;color:#9a9a9a;font:600 14px Archivo,sans-serif}
+.zapgo{background:#fff;border-radius:6px;min-height:56px;padding:0 20px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.zapgo span{display:flex;align-items:center;gap:10px;font:800 22px/1 Archivo,sans-serif;color:#111;text-shadow:none;letter-spacing:-.2px}
+.zapgo:active{transform:scale(.98);background:#e8e8e8}
+.pad.empty{background:linear-gradient(110deg,#141414 30%,#2b2b2b 50%,#141414 70%);background-size:220% 100%;border:0;border-radius:8px;box-shadow:none;align-items:flex-start;justify-content:flex-end;padding:16px 18px;animation:padsh 6s linear infinite}
+@keyframes padsh{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){.pad.empty{animation:none}}
+.pad.empty::before{display:none}
+.pad.empty em{background:none;color:var(--y);font:800 11px Archivo,sans-serif;letter-spacing:2.5px;padding:0}
+.pad.empty span{font:800 clamp(20px,5.5vw,30px)/1.1 Archivo,sans-serif;color:#fff;letter-spacing:-.3px}
+.pad.empty:after{content:"Scopri come ›";position:absolute;right:16px;bottom:16px;font:700 13px Archivo,sans-serif;color:#bbb}
 </style>
 </head>
 <body>
 <header id="home">
  <div class="wrap">
-  <div class="top"><div class="logo"><b>ZAP</b></div><div class="tr"><a id="login" href="#diary" aria-label="Accedi">Entra</a></div></div>
+  <div class="top"><div class="logo"><b>ZAP</b></div><div class="hs"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="hq" type="search" placeholder="Cerca" autocomplete="off" enterkeyhint="search" aria-label="Cerca in Zap"><div id="hdrop" hidden></div></div><div class="tr"><a id="login" href="#diary" aria-label="Accedi">Entra</a></div></div>
   <nav class="qn" id="qn" aria-label="Sezioni"></nav>
   <div class="hero">
       <div id="topad" class="topad"></div>
-      <a class="zapgo" href="#zap"><span>▶ ZAPPING</span></a>
+      <a class="zapgo" href="#zap"><span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Zapping</span></a>
    <div class="cw" id="cw" hidden role="button" tabindex="0"><div class="cwp">▶</div><div class="cwi"><b>Continua a guardare</b><span class="cwt"></span><span class="cwa"></span><div class="cwbar"><i></i></div></div><button type="button" class="cwx" aria-label="Rimuovi">×</button></div>
    <div class="t10" id="t10" hidden></div>
    <div class="feat" id="feat"></div>
@@ -382,7 +410,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="83";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
+const VER="84";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[],x.genere||"",+x.views||0,+x.mese||0]).filter(v=>v[0]);start();buildZap();route();if(EMBED)setTimeout(()=>{if(!apiLoaded)loadApi()},700)}).catch(()=>{});
@@ -420,9 +448,15 @@ const chipsG=k=>`<div class="yrs gch">${["Tutti",...gensOf(k)].map(g=>`<button t
 const chipsY=k=>`<div class="yrs">${["Tutti",...yrsOf(k)].map(y=>`<button type="button" data-k="${k}" data-y="${y}">${y==="Tutti"?"ALL":y}</button>`).join("")}</div>`;
 const secRow=c=>{const k=c[0],L=base(k);const big=L.length>12;return `<div class="rowh"><h2>${c[1]}</h2><a class="seeall" href="#s-${k}">Vedi tutto ›</a></div>${big&&gensOf(k).length>1?chipsG(k):""}${k==="mv"?chipsY(k):""}<div class="rail" id="r-${k}"></div>`};
 $("rows").innerHTML=SECS.map((c,i)=>(i===3?ad(0):i===6?ad(1):"")+secRow(c)).join("");{const nz=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const arts=(()=>{const c={};V.forEach(v=>{if(v[5]!=="short")c[v[2]]=(c[v[2]]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,24)})();
-window.zapSearch=q=>{const n=nz(q).trim();const el=$("sres");if(!n){el.innerHTML=`<h3 class="sh">Artisti</h3><div class="schips">${arts.map(a=>`<button type="button" data-sq="${esc(a)}">${esc(a)}</button>`).join("")}</div>`;return}
-const W=n.split(/\s+/);const L=V.filter(v=>v[5]!=="short"&&W.every(w=>nz(v[1]+" "+v[2]+" "+v[3]+" "+v[10]+" "+(SK[v[5]]?SK[v[5]][1]:"")).includes(w))).sort((a,b)=>(nz(b[2]).startsWith(n)?1:0)-(nz(a[2]).startsWith(n)?1:0)||b[11]-a[11]);
+window.zapSearch=q=>{const n=nz(q).trim();const el=$("sres");if(n.length<3){el.innerHTML=`<h3 class="sh">Artisti</h3><div class="schips">${arts.map(a=>`<button type="button" data-sq="${esc(a)}">${esc(a)}</button>`).join("")}</div>`;return}
+const W=n.split(/\s+/);const L=V.filter(v=>W.every(w=>nz(v[1]+" "+v[2]+" "+v[3]+" "+v[10]+" "+(SK[v[5]]?SK[v[5]][1]:"")).includes(w))).sort((a,b)=>(nz(b[2]).startsWith(n)?1:0)-(nz(a[2]).startsWith(n)?1:0)||b[11]-a[11]);
 el.innerHTML=L.length?`<h3 class="sh">${L.length} risultati</h3><div class="mvgrid">${L.slice(0,150).map(card).join("")}</div>`:'<p class="mvno">Niente. Prova con un altro nome.</p>'};
+const hq=$("hq"),hd=$("hdrop");const hfind=q=>{const n=nz(q).trim();if(n.length<3)return null;const W=n.split(/\s+/);return V.filter(v=>W.every(w=>nz(v[1]+" "+v[2]+" "+v[3]+" "+v[10]+" "+(SK[v[5]]?SK[v[5]][1]:"")).includes(w))).sort((a,b)=>(nz(b[2]).startsWith(n)?2:nz(b[1]).startsWith(n)?1:0)-(nz(a[2]).startsWith(n)?2:nz(a[1]).startsWith(n)?1:0)||b[11]-a[11])};
+const hdraw=()=>{const L=hfind(hq.value);if(!L){hd.hidden=true;return}hd.hidden=false;hd.innerHTML=L.length?L.slice(0,7).map(v=>`<a class="hr" href="${yt(v[0])}" data-id="${v[0]}"><span class="hi">${EMBED&&!v[0].includes(":")?`<img alt="" src="https://i.ytimg.com/vi/${v[0]}/${v[5]==="short"?"oar2":"mqdefault"}.jpg" data-fb="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg">`:""}</span><span class="ht"><b>${esc(v[1])}</b><small>${esc(v[2])} · ${v[5]==="short"?"Zap":esc(SK[v[5]]?SK[v[5]][1]:v[5])}</small></span></a>`).join("")+(L.length>7?`<button type="button" class="hall">Tutti i ${L.length} risultati ›</button>`:""):'<div class="hno">Niente con questo nome.</div>'};
+hq.addEventListener("input",hdraw);hq.addEventListener("focus",hdraw);
+hd.addEventListener("click",e=>{if(e.target.closest(".hall")){$("sq2").value=hq.value;hd.hidden=true;location.hash="#cerca";window.zapSearch(hq.value);return}if(e.target.closest(".hr"))setTimeout(()=>{hd.hidden=true},50)});
+hq.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("sq2").value=hq.value;hd.hidden=true;hq.blur();location.hash="#cerca";window.zapSearch(hq.value)}});
+document.addEventListener("click",e=>{if(!e.target.closest(".hs"))hd.hidden=true});
 $("sq2").addEventListener("input",e=>window.zapSearch(e.target.value));
 $("sres").addEventListener("click",e=>{const b=e.target.closest("[data-sq]");if(!b)return;$("sq2").value=b.dataset.sq;window.zapSearch(b.dataset.sq)});}
 $("qn").innerHTML=`<a class="hot" href="#top10">Top 10</a>`+SECS.filter(c=>V.some(c[2])).map(c=>`<a href="#s-${c[0]}">${esc(c[1])}</a>`).join("");
