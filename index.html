@@ -27,6 +27,13 @@ header{background:var(--y);color:var(--k)}
 .rec{font-weight:800;font-size:14px;display:flex;gap:6px;align-items:center}
 .rec i{width:10px;height:10px;border-radius:50%;background:var(--p);display:inline-block;animation:bl 1.2s infinite}
 @keyframes bl{50%{opacity:.2}}
+.tr{display:flex;gap:12px;align-items:center}
+#login{min-height:36px;padding:0 12px;border-radius:999px;background:var(--k);color:var(--y);font:inherit;font-weight:800;font-size:14px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+#login img{width:22px;height:22px;border-radius:50%}
+[hidden]{display:none!important}
+.acc{color:#fff;background:#111;border-radius:14px;padding:16px;margin-top:14px}
+.acc p{margin:8px 0 0;font-size:14px;opacity:.85}
+.acc a{color:var(--y)}
 @media(prefers-reduced-motion:reduce){.rec i{animation:none}}
 .hero{padding:4px 0 24px}
 .hero h1{font-size:clamp(34px,7vw,52px)}
@@ -129,7 +136,7 @@ body.zapping{overflow:hidden}
 <body>
 <header id="home">
  <div class="wrap">
-  <div class="top"><div class="logo"><b>ZAP</b></div><div class="rec"><i></i>REC</div></div>
+  <div class="top"><div class="logo"><b>ZAP</b></div><div class="tr"><a id="login" href="#scena" aria-label="Accedi">Entra</a><div class="rec"><i></i>REC</div></div></div>
   <div class="hero">
       <a class="zapgo" href="#zap"><span>▶ ZAP</span></a>
    <div class="cw" id="cw" hidden role="button" tabindex="0"><div class="cwp">▶</div><div class="cwi"><b>Continua a guardare</b><span class="cwt"></span><span class="cwa"></span><div class="cwbar"><i></i></div></div><button type="button" class="cwx" aria-label="Rimuovi">×</button></div>
@@ -165,6 +172,8 @@ body.zapping{overflow:hidden}
    <div class="spot"><h3>Your brand</h3></div>
    <div class="spot"><h3>Your band</h3></div>
   </div>
+  <div class="acc" id="acc"><button class="btn" id="gin" type="button">Entra con Google</button><button class="btn k" id="gout" type="button" hidden>Esci</button>
+   <p id="accm">Per salvare i preferiti su tutti i tuoi dispositivi. Entrando confermi di avere almeno 14 anni e di aver letto la <a href="privacy.html">privacy</a>.</p></div>
  </div>
 </section>
 
@@ -188,7 +197,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="32";
+const VER="33";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const idOf=u=>{const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -248,7 +257,8 @@ let cardF=null;let fav=[];try{fav=JSON.parse(localStorage.getItem("zap-fav")||"[
 const isFav=id=>fav.includes(id);
 const syncFav=()=>{const m=$("mfav");if(m&&curV){const f=isFav(curV);m.textContent=f?"♥ Salvato":"♡ Salva";m.classList.toggle("on",f)}const z=$("zfav");if(z&&cur>=0&&order.length){const f=isFav(V[order[cur]][0]);z.textContent=f?"♥":"♡";z.classList.toggle("on",f);z.setAttribute("aria-pressed",f)}};
 const drawFav=()=>{const b=$("favs");if(!b)return;const L=fav.map(id=>V.find(v=>v[0]===id)).filter(Boolean);if(!L.length){b.hidden=true;b.innerHTML="";return}b.hidden=false;b.innerHTML=`<div class="rowh"><h2>Favorites</h2><div class="nb"><button type="button" data-r="fav" data-d="-1" aria-label="Indietro">‹</button><button type="button" data-r="fav" data-d="1" aria-label="Avanti">›</button></div></div><div class="rail" id="r-fav">${L.map(cardF).join("")}</div>`};
-const toggleFav=id=>{if(!id)return;fav=isFav(id)?fav.filter(x=>x!==id):[id,...fav];localStorage.setItem("zap-fav",JSON.stringify(fav));syncFav();drawFav()};
+const toggleFav=id=>{if(!id)return;fav=isFav(id)?fav.filter(x=>x!==id):[id,...fav];localStorage.setItem("zap-fav",JSON.stringify(fav));syncFav();drawFav();window.zapPush&&window.zapPush(fav)};
+window.zapFav={get:()=>fav.slice(),set:a=>{fav=a.slice(0,1000);localStorage.setItem("zap-fav",JSON.stringify(fav));syncFav();drawFav()}};
 $("mfav").addEventListener("click",()=>toggleFav(curV));
 $("zfav").addEventListener("click",e=>{e.stopPropagation();wake();if(cur>=0)toggleFav(V[order[cur]][0])});
 $("favs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=$("r-"+b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:"smooth"})});
@@ -270,6 +280,23 @@ drawEv();
 $("evform").addEventListener("submit",e=>{e.preventDefault();ev.push({n:$("evname").value,c:$("evcity").value,d:$("evdate").value});ev.sort((a,b)=>a.d.localeCompare(b.d));try{localStorage.setItem("ppr-ev",JSON.stringify(ev))}catch(_){}e.target.reset();drawEv()});
 addEventListener("claude:export",e=>e.detail.setRows("#rows",V.map(v=>({Titolo:v[1],Artista:v[2],Anno:v[3],Durata:v[4],Categoria:(CATS.find(c=>c[0]===v[5])||[,"Shorts"])[1],"Caricato da":v[6],Link:yt(v[0])}))));
 }
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAdwy1l62pN6oU4-qaVDXg6gASWJNQOQ2M",authDomain:"zap-app-22b83.firebaseapp.com",projectId:"zap-app-22b83",storageBucket:"zap-app-22b83.firebasestorage.app",messagingSenderId:"384463969065",appId:"1:384463969065:web:89a1a5c099f683f4b97538"});
+const auth=getAuth(app),db=getFirestore(app),G=new GoogleAuthProvider();G.setCustomParameters({prompt:"select_account"});
+const $=i=>document.getElementById(i);let me=null,tm=0;
+const push=a=>{if(!me)return;clearTimeout(tm);tm=setTimeout(()=>setDoc(doc(db,"users",me.uid),{fav:a.slice(0,1000),updated:serverTimestamp()}).catch(e=>console.warn("zap sync",e)),600)};
+window.zapPush=push;
+getRedirectResult(auth).catch(()=>{});
+$("gin").addEventListener("click",async()=>{try{await signInWithPopup(auth,G)}catch(e){if(/popup|cancelled|operation-not-supported/i.test(e.code||"")&&!/closed-by-user/.test(e.code||""))signInWithRedirect(auth,G);else $("accm").textContent="Non è andata. Riprova."}});
+$("gout").addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,async u=>{me=u;const L=$("login");$("gin").hidden=!!u;$("gout").hidden=!u;
+ if(u){L.innerHTML=u.photoURL?`<img src="${u.photoURL}" alt="" referrerpolicy="no-referrer">`:"♥";L.setAttribute("aria-label","Account");$("accm").textContent="Dentro. I preferiti ora ti seguono ovunque.";
+  try{const s=await getDoc(doc(db,"users",u.uid));const r=s.exists()?(s.data().fav||[]):[];const loc=window.zapFav?window.zapFav.get():[];const m=[...new Set([...loc,...r])];window.zapFav&&window.zapFav.set(m);if(m.length!==r.length||m.some((x,i)=>x!==r[i]))push(m)}catch(e){console.warn("zap load",e)}}
+ else{L.textContent="Entra";L.setAttribute("aria-label","Accedi")}});
 </script>
 </body>
 </html>
