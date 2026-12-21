@@ -11093,7 +11093,9 @@
   "sezione": "anime",
   "descrizione": "Il primo episodio della serie del 1999, quella arrivata su MTV.",
   "genere": "Commedia",
-  "views": 29600
+  "views": 29600,
+  "lingua": "orig",
+  "lang": "JAP"
  },
  {
   "link": "https://www.youtube.com/watch?v=4OxFSy8G5wk",
@@ -11105,17 +11107,6 @@
   "descrizione": "Vash the Stampede, la taglia da 60 miliardi di doppi dollari. Su MTV dal 2000.",
   "genere": "Sci-fi",
   "views": 2700266
- },
- {
-  "link": "https://www.youtube.com/watch?v=jsD9FFwxDoY",
-  "titolo": "Episode 1",
-  "artista": "Trigun",
-  "anno": "2000",
-  "durata": "24:50",
-  "sezione": "anime",
-  "descrizione": "Il primo episodio, caricato dal canale ufficiale Crunchyroll.",
-  "genere": "Sci-fi",
-  "views": 696520
  },
  {
   "link": "https://www.youtube.com/watch?v=JzurtO4yHrM",
@@ -11141,7 +11132,7 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=YNTYLr3PF-A",
-  "titolo": "Trailer italiano",
+  "titolo": "Italian Trailer",
   "artista": "The Vision of Escaflowne",
   "anno": "2000",
   "durata": "2:17",
@@ -11196,7 +11187,7 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=3MeXKGex69s",
-  "titolo": "Sigla 1",
+  "titolo": "Opening 1",
   "artista": "Inuyasha",
   "anno": "2001",
   "durata": "1:35",
@@ -11218,7 +11209,7 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=KEcIuUZTS7o",
-  "titolo": "Sigla iniziale",
+  "titolo": "Opening",
   "artista": "Bem il mostro umano",
   "anno": "2002",
   "durata": "1:18",
@@ -11229,7 +11220,7 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=pf1UWCaH53g",
-  "titolo": "Sigla completa",
+  "titolo": "Full Theme Song",
   "artista": "Bem il mostro umano",
   "anno": "2002",
   "durata": "3:51",
@@ -11251,7 +11242,7 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=JcWBEA8xs-Q",
-  "titolo": "Sigla italiana",
+  "titolo": "Italian Opening",
   "artista": "Ranma 1/2",
   "anno": "2002",
   "durata": "1:30",
@@ -11284,7 +11275,7 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=tDa7DeLPRlA",
-  "titolo": "Episodio 1, parte 1",
+  "titolo": "Episode 1, Part 1",
   "artista": "Saiyuki",
   "anno": "2002",
   "durata": "8:03",
@@ -11350,7 +11341,7 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=V1Di8OmQQkU",
-  "titolo": "Quello che andava a 700 km/h",
+  "titolo": "The 700 km/h Scene",
   "artista": "Great Teacher Onizuka",
   "anno": "2003",
   "durata": "1:06",
@@ -11358,17 +11349,6 @@
   "descrizione": "Una scena di GTO con il doppiaggio italiano.",
   "genere": "Commedia",
   "views": 89243
- },
- {
-  "link": "https://www.youtube.com/watch?v=WtJvm8q0oBQ",
-  "titolo": "Episodio 1, parte 1",
-  "artista": "Cinderella Boy",
-  "anno": "2004",
-  "durata": "6:09",
-  "sezione": "anime",
-  "descrizione": "Due cacciatori di taglie e un corpo condiviso. Su MTV dal 2004.",
-  "genere": "Sci-fi",
-  "views": 38606
  },
  {
   "link": "https://www.youtube.com/watch?v=zE0xHzgDpU0",
@@ -11405,7 +11385,7 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=jR1wEfYgc7M",
-  "titolo": "Episodio 1, parte 1",
+  "titolo": "Episode 1, Part 1",
   "artista": "Lo stregone Orphen",
   "anno": "2004",
   "durata": "11:09",
@@ -11427,7 +11407,7 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=AXoTxTizh2o",
-  "titolo": "Trailer italiano",
+  "titolo": "Italian Trailer",
   "artista": "Wolf's Rain",
   "anno": "2004",
   "durata": "2:05",
@@ -11435,17 +11415,6 @@
   "descrizione": "Il trailer ufficiale della serie.",
   "genere": "Fantasy",
   "views": 288961
- },
- {
-  "link": "https://www.youtube.com/watch?v=dGS74b8Ci1Q",
-  "titolo": "Episode 1, Part 1",
-  "artista": "Wolf's Rain",
-  "anno": "2004",
-  "durata": "7:36",
-  "sezione": "anime",
-  "descrizione": "I lupi che si fingono umani e la leggenda del Paradiso.",
-  "genere": "Fantasy",
-  "views": 282893
  },
  {
   "link": "https://www.youtube.com/watch?v=ZoKOy4YNVyw",
@@ -11457,17 +11426,6 @@
   "descrizione": "Il quartiere commerciale magico di Gainax. Su MTV dal 2005.",
   "genere": "Commedia",
   "views": 26575
- },
- {
-  "link": "https://www.youtube.com/watch?v=JEXaURWCWAc",
-  "titolo": "Episodio 1, parte 2",
-  "artista": "Abenobashi",
-  "anno": "2005",
-  "durata": "8:05",
-  "sezione": "anime",
-  "descrizione": "Sasshi e Arumi finiscono nel primo mondo parallelo. Doppiaggio italiano.",
-  "genere": "Commedia",
-  "views": 28059
  },
  {
   "link": "https://www.youtube.com/watch?v=qgLZLuPBCOE",
@@ -11492,19 +11450,8 @@
   "views": 1312424
  },
  {
-  "link": "https://www.youtube.com/watch?v=AppS5r39jH0",
-  "titolo": "La città stregata",
-  "artista": "Ken il guerriero - La trilogia",
-  "anno": "2005",
-  "durata": "59:09",
-  "sezione": "anime",
-  "descrizione": "Il primo volume della trilogia trasmessa da MTV nel 2005.",
-  "genere": "Azione",
-  "views": 98182
- },
- {
   "link": "https://www.youtube.com/watch?v=nuhKhzpo-0I",
-  "titolo": "Sigla iniziale",
+  "titolo": "Opening",
   "artista": "Ken il guerriero",
   "anno": "2005",
   "durata": "3:27",
@@ -11512,17 +11459,6 @@
   "descrizione": "La sigla italiana originale, in versione estesa.",
   "genere": "Azione",
   "views": 1553291
- },
- {
-  "link": "https://www.youtube.com/watch?v=oAuXQtld9xc",
-  "titolo": "Episode 1, Part 1",
-  "artista": "Aquarion",
-  "anno": "2006",
-  "durata": "11:13",
-  "sezione": "anime",
-  "descrizione": "Il primo episodio dal canale ufficiale del produttore. Su MTV dal 2006.",
-  "genere": "Mecha",
-  "views": 1553574
  },
  {
   "link": "https://www.youtube.com/watch?v=4hGqvgopIBg",
@@ -11547,19 +11483,8 @@
   "views": 2087858
  },
  {
-  "link": "https://www.youtube.com/watch?v=kMOySpC3fWE",
-  "titolo": "The Concert",
-  "artista": "Beck",
-  "anno": "2006",
-  "durata": "18:43",
-  "sezione": "anime",
-  "descrizione": "Le esibizioni dei Mongolian Chop Squad, una dopo l'altra.",
-  "genere": "Musica",
-  "views": 562428
- },
- {
   "link": "https://www.youtube.com/watch?v=pSdBUs0ORxY",
-  "titolo": "Sigla completa",
+  "titolo": "Full Theme Song",
   "artista": "Daitarn 3",
   "anno": "2006",
   "durata": "3:21",
@@ -11570,14 +11495,16 @@
  },
  {
   "link": "https://www.youtube.com/watch?v=yl9X_p_c9PY",
-  "titolo": "L'ultimo episodio",
+  "titolo": "Final Episode",
   "artista": "Daitarn 3",
   "anno": "2006",
   "durata": "22:01",
   "sezione": "anime",
   "descrizione": "Il finale, con il doppiaggio italiano.",
   "genere": "Mecha",
-  "views": 245920
+  "views": 245920,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=1HOhxibhCWg",
@@ -11641,217 +11568,374 @@
   "anno": "2004",
   "durata": "24:44",
   "sezione": "anime",
-  "descrizione": "Ryo Saeba al debutto: puntata intera dal canale ufficiale CONtv, in inglese.",
+  "descrizione": "Ryo Saeba al debutto, dal canale ufficiale CONtv: l'audio italiano si sceglie dalle impostazioni del video.",
   "genere": "Azione",
-  "views": 12058
+  "views": 12058,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=L0RAH3p4FlQ",
-  "titolo": "Goodbye Makimura",
+  "titolo": "Episode 5: Goodbye Makimura",
   "artista": "City Hunter",
   "anno": "2004",
   "durata": "24:37",
   "sezione": "anime",
   "descrizione": "La puntata in cui muore Makimura e la serie cambia tono. Versione inglese ufficiale.",
   "genere": "Azione",
-  "views": 5192
- },
- {
-  "link": "https://www.youtube.com/watch?v=rkP4fsC6B9U",
-  "titolo": "Episode 4: Zugzwang",
-  "artista": "Last Exile",
-  "anno": "2004",
-  "durata": "24:49",
-  "sezione": "anime",
-  "descrizione": "Claus e Lavie in volo tra le flotte nemiche. Audio giapponese, sottotitoli inglesi.",
-  "genere": "Sci-fi",
-  "views": 17828
- },
- {
-  "link": "https://www.youtube.com/watch?v=conqJ6gK5BM",
-  "titolo": "Episode 5: Positional Play",
-  "artista": "Last Exile",
-  "anno": "2004",
-  "durata": "24:45",
-  "sezione": "anime",
-  "descrizione": "Ogni episodio porta il nome di una mossa di scacchi: questa è la quinta.",
-  "genere": "Sci-fi",
-  "views": 16378
- },
- {
-  "link": "https://www.youtube.com/watch?v=BsM0VwjSzw8",
-  "titolo": "Episode 8: Takeback",
-  "artista": "Last Exile",
-  "anno": "2004",
-  "durata": "24:50",
-  "sezione": "anime",
-  "descrizione": "Gonzo al massimo: battaglie aeree disegnate a mano e in computer grafica.",
-  "genere": "Sci-fi",
-  "views": 14737
+  "views": 5192,
+  "lingua": "dub",
+  "lang": "ENG"
  },
  {
   "link": "https://www.youtube.com/watch?v=XVz97gZycd0",
-  "titolo": "Episodio 1: First Move",
+  "titolo": "Episode 1: First Move",
   "artista": "Last Exile",
   "anno": "2004",
   "durata": "24:22",
   "sezione": "anime",
   "descrizione": "Si parte: Claus e Lavie consegnano messaggi in volo. Doppiaggio italiano.",
   "genere": "Sci-fi",
-  "views": 20634
+  "views": 20634,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=34pBnR7dKLw",
-  "titolo": "Episodio 2: Luft Vanship",
+  "titolo": "Episode 2: Luft Vanship",
   "artista": "Last Exile",
   "anno": "2004",
   "durata": "24:22",
   "sezione": "anime",
   "descrizione": "Il vanship diventa di casa e arriva la piccola Alvis. In italiano.",
   "genere": "Sci-fi",
-  "views": 5180
+  "views": 5180,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=9YoQUbg__Dc",
-  "titolo": "Episodio 1: Il piano per uccidere Koshi Rikdo",
+  "titolo": "Episode 1: The Plan to Kill Koshi Rikdo",
   "artista": "Excel Saga",
   "anno": "2001",
   "durata": "24:23",
   "sezione": "anime",
   "descrizione": "Excel al primo giorno al servizio di Ilpalazzo, e Hyatt muore per la prima volta.",
   "genere": "Commedia",
-  "views": 13677
+  "views": 13677,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=BaxjFCV7FNs",
-  "titolo": "Episodio 2: La ragazza venuta da Marte",
+  "titolo": "Episode 2: The Girl from Mars",
   "artista": "Excel Saga",
   "anno": "2001",
   "durata": "24:23",
   "sezione": "anime",
   "descrizione": "Ogni puntata cambia genere: qui tocca alla fantascienza da serie B.",
   "genere": "Commedia",
-  "views": 3811
- },
- {
-  "link": "https://www.youtube.com/watch?v=YHXwNjkyyVE",
-  "titolo": "Episodio: Meraviglia!",
-  "artista": "Abenobashi",
-  "anno": "2005",
-  "durata": "24:16",
-  "sezione": "anime",
-  "descrizione": "Sasshi e Arumi finiscono nel primo dei mondi paralleli del quartiere di Osaka.",
-  "genere": "Commedia",
-  "views": 6616
- },
- {
-  "link": "https://www.youtube.com/watch?v=jGsTrgKXJ7g",
-  "titolo": "Episodio: Agganciamento!",
-  "artista": "Abenobashi",
-  "anno": "2005",
-  "durata": "24:16",
-  "sezione": "anime",
-  "descrizione": "Parodie a raffica di robot giganti e film d'azione, firmate Gainax.",
-  "genere": "Commedia",
-  "views": 3244
+  "views": 3811,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=zoKhq7_HwBQ",
-  "titolo": "Episodio 1",
+  "titolo": "Episode 1",
   "artista": "Golden Boy",
   "anno": "1999",
   "durata": "28:52",
   "sezione": "anime",
   "descrizione": "Kintaro, laureato a Tokyo, in bicicletta in cerca di lavoro. Doppiaggio italiano.",
   "genere": "Commedia",
-  "views": 24937
+  "views": 24937,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=bn_ocMd-unQ",
-  "titolo": "Episodio 3",
+  "titolo": "Episode 3",
   "artista": "Golden Boy",
   "anno": "1999",
   "durata": "29:10",
   "sezione": "anime",
   "descrizione": "Terza tappa del vagabondo più impacciato degli anime anni Novanta.",
   "genere": "Commedia",
-  "views": 7826
+  "views": 7826,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=KZwqLERhWYY",
-  "titolo": "Episodio 1: Io mi chiamo Orphen",
+  "titolo": "Episode 1: My Name Is Orphen",
   "artista": "Lo stregone Orphen",
   "anno": "2004",
   "durata": "21:11",
   "sezione": "anime",
   "descrizione": "Il debutto dello stregone in cerca di un modo per salvare Azalie.",
   "genere": "Fantasy",
-  "views": 532
+  "views": 532,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=-nHuBSkQzPs",
-  "titolo": "OVA 1: Panico a Londra",
+  "titolo": "OVA 1: Panic in London",
   "artista": "Master Mosquiton",
   "anno": "2000",
   "durata": "24:34",
   "sezione": "anime",
   "descrizione": "Inaho risveglia il vampiro Mosquiton nella Londra degli anni Venti.",
   "genere": "Commedia",
-  "views": 1719
- },
- {
-  "link": "https://www.youtube.com/watch?v=qGIe7x64JX4",
-  "titolo": "Vol. 2: La tecnica proibita",
-  "artista": "Ken il guerriero - La trilogia",
-  "anno": "2005",
-  "durata": "54:11",
-  "sezione": "anime",
-  "descrizione": "Il secondo dei tre volumi rimontati e ridoppiati, quelli andati in onda su MTV.",
-  "genere": "Azione",
-  "views": 68422
- },
- {
-  "link": "https://www.youtube.com/watch?v=WI43n00sbrk",
-  "titolo": "Vol. 3: Quando un uomo si fa carico della tristezza",
-  "artista": "Ken il guerriero - La trilogia",
-  "anno": "2005",
-  "durata": "59:48",
-  "sezione": "anime",
-  "descrizione": "La chiusura della trilogia: lo scontro con Raoul.",
-  "genere": "Azione",
-  "views": 90305
- },
- {
-  "link": "https://www.youtube.com/watch?v=ksIQkjP2UQA",
-  "titolo": "Episodio: La favola di una città che non dorme mai",
-  "artista": "Cinderella Boy",
-  "anno": "2004",
-  "durata": "24:35",
-  "sezione": "anime",
-  "descrizione": "Ritto e Zinger, detective che si scambiano il corpo a ogni tramonto.",
-  "genere": "Sci-fi",
-  "views": 158
- },
- {
-  "link": "https://www.youtube.com/watch?v=yzJEkOk_ps0",
-  "titolo": "Live 01",
-  "artista": "Beck",
-  "anno": "2006",
-  "durata": "24:22",
-  "sezione": "anime",
-  "descrizione": "Koyuki incontra Ryusuke e il suo cane Beck: comincia la band.",
-  "genere": "Musica",
-  "views": 620
+  "views": 1719,
+  "lingua": "dub",
+  "lang": "ITA"
  },
  {
   "link": "https://www.youtube.com/watch?v=J_Qb0Lq7iko",
-  "titolo": "Episodio 2: La scuola non è un parco di divertimenti!",
+  "titolo": "Episode 2: School Is No Place for Fun",
   "artista": "Ranma 1/2",
   "anno": "2002",
   "durata": "23:25",
   "sezione": "anime",
   "descrizione": "Primo giorno al liceo Furinkan, tra Akane, Kuno e l'acqua fredda.",
   "genere": "Commedia",
-  "views": 99259
+  "views": 99259,
+  "lingua": "dub",
+  "lang": "ITA"
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=tepTO5dKFSE",
+  "sezione": "anime",
+  "titolo": "Episode 4",
+  "artista": "Master Mosquiton",
+  "anno": "2000",
+  "durata": "23:05",
+  "genere": "Commedia",
+  "lingua": "orig",
+  "lang": "JAP",
+  "views": 5308,
+  "descrizione": "La serie del 1997: Inaho, Mosquiton e la caccia all'O-Part, in giapponese."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=elqza60m1m4",
+  "sezione": "anime",
+  "titolo": "OVA 1: Panic in London",
+  "artista": "Master Mosquiton",
+  "anno": "2000",
+  "durata": "26:25",
+  "genere": "Commedia",
+  "lingua": "orig",
+  "lang": "JAP",
+  "views": 13371,
+  "descrizione": "Il primo OVA del 1996 con l'audio giapponese di allora."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=jlXXe530Py8",
+  "sezione": "anime",
+  "titolo": "Episodes 1-3",
+  "artista": "Saiyuki",
+  "anno": "2002",
+  "durata": "57:33",
+  "genere": "Azione",
+  "lingua": "orig",
+  "lang": "JAP",
+  "views": 404949,
+  "descrizione": "I primi tre episodi di fila: Sanzo e i suoi tre demoni partono verso ovest."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=WdLK2QKd6Wc",
+  "sezione": "anime",
+  "titolo": "Episodes 7-9",
+  "artista": "Saiyuki",
+  "anno": "2002",
+  "durata": "57:39",
+  "genere": "Azione",
+  "lingua": "orig",
+  "lang": "JAP",
+  "views": 2584,
+  "descrizione": "Tre episodi consecutivi, a metà del viaggio verso l'India."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=iU7_P_JqLBk",
+  "sezione": "anime",
+  "titolo": "Episode 1",
+  "artista": "Golden Boy",
+  "anno": "1999",
+  "durata": "25:14",
+  "genere": "Commedia",
+  "lingua": "sub",
+  "lang": "SUB ENG",
+  "views": 68657,
+  "descrizione": "Kintaro e la sua bicicletta nella versione originale, con sottotitoli inglesi."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=gAANVQbX4Rk",
+  "sezione": "anime",
+  "titolo": "Episode 1: Fooly Cooly",
+  "artista": "FLCL",
+  "anno": "2005",
+  "durata": "24:39",
+  "genere": "Sci-fi",
+  "lingua": "sub",
+  "lang": "SUB FRA",
+  "views": 102869,
+  "descrizione": "Haruko investe Naota con la Vespa e gli apre la testa. Sottotitoli francesi."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=B1o2ggnb9IU",
+  "sezione": "anime",
+  "titolo": "Episode 6: Arbiter Attack",
+  "artista": "Last Exile",
+  "anno": "2004",
+  "durata": "24:25",
+  "genere": "Sci-fi",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 3734,
+  "descrizione": "Entra in scena la Gilda e la guerra cambia scala."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=22pHio5-020",
+  "sezione": "anime",
+  "titolo": "Episode 3: Human Sacrifice",
+  "artista": "Excel Saga",
+  "anno": "2001",
+  "durata": "24:22",
+  "genere": "Commedia",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 2776,
+  "descrizione": "Fuga dall'inferno e regista in persona sullo schermo: il solito delirio."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=rlVYma6CqEY",
+  "sezione": "anime",
+  "titolo": "Episode 4",
+  "artista": "Golden Boy",
+  "anno": "1999",
+  "durata": "28:03",
+  "genere": "Commedia",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 2985,
+  "descrizione": "Kintaro bagnino per un'estate, con il solito disastro annunciato."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=40rv2Vb5k9M",
+  "sezione": "anime",
+  "titolo": "Episode 2",
+  "artista": "Lo stregone Orphen",
+  "anno": "2004",
+  "durata": "20:44",
+  "genere": "Fantasy",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 148,
+  "descrizione": "Orphen, Cleao e Majic in viaggio dopo il primo scontro."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=V4etLYcuvdA",
+  "sezione": "anime",
+  "titolo": "Episode 4: Sleep in the Demon's Garden",
+  "artista": "Lo stregone Orphen",
+  "anno": "2004",
+  "durata": "21:12",
+  "genere": "Fantasy",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 162,
+  "descrizione": "Un giardino incantato e una trappola che non si vede arrivare."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=HKw-twY101k",
+  "sezione": "anime",
+  "titolo": "OVA 2: Pyramid in the Sky",
+  "artista": "Master Mosquiton",
+  "anno": "2000",
+  "durata": "24:00",
+  "genere": "Commedia",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 859,
+  "descrizione": "Una piramide che vola e Mosquiton che obbedisce controvoglia."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=uhXmrxCxwLU",
+  "sezione": "anime",
+  "titolo": "Episode 13: Revive!",
+  "artista": "Abenobashi",
+  "anno": "2005",
+  "durata": "24:16",
+  "genere": "Commedia",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 2899,
+  "descrizione": "Il finale: Sasshi e Arumi davanti all'ultimo mondo parallelo."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=5NqKGFz2V_0",
+  "sezione": "anime",
+  "titolo": "Episode 1",
+  "artista": "Le situazioni di Lui & Lei",
+  "anno": "2002",
+  "durata": "20:43",
+  "genere": "Sentimentale",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 3690,
+  "descrizione": "Yukino, la studentessa perfetta solo in pubblico, e il rivale Arima."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=EcwuH7NZWbQ",
+  "sezione": "anime",
+  "titolo": "Episode 2: The Jewel Hunters",
+  "artista": "Inuyasha",
+  "anno": "2001",
+  "durata": "25:00",
+  "genere": "Fantasy",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 7582,
+  "descrizione": "La Sfera dei Quattro Spiriti va in pezzi: comincia la caccia."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=zyl4iFELhYw",
+  "sezione": "anime",
+  "titolo": "Lesson 1",
+  "artista": "Great Teacher Onizuka",
+  "anno": "2003",
+  "durata": "41:29",
+  "genere": "Commedia",
+  "lingua": "dub",
+  "lang": "ITA",
+  "views": 38426,
+  "descrizione": "Onizuka, ex teppista di 22 anni, decide di diventare insegnante."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=wQlf_kq5-VM",
+  "sezione": "anime",
+  "titolo": "Episode 1",
+  "artista": "Fullmetal Alchemist",
+  "anno": "2006",
+  "durata": "23:04",
+  "genere": "Fantasy",
+  "lingua": "dub",
+  "lang": "ENG",
+  "views": 67913,
+  "descrizione": "I fratelli Elric e il prezzo dell'alchimia, nel doppiaggio inglese."
+ },
+ {
+  "link": "https://www.youtube.com/watch?v=573kgdQM6Rs",
+  "sezione": "anime",
+  "titolo": "Episode 1",
+  "artista": "Abenobashi",
+  "anno": "2005",
+  "durata": "20:23",
+  "genere": "Commedia",
+  "lingua": "dub",
+  "lang": "ENG",
+  "views": 254,
+  "descrizione": "Il primo salto nei mondi paralleli, nella versione doppiata in inglese."
  }
 ]
