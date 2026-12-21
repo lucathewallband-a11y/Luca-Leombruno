@@ -415,6 +415,43 @@ body.zapping{overflow:hidden}
 .du:empty{display:none}
 header#home{padding-top:env(safe-area-inset-top)}
 .modal{padding-top:calc(16px + env(safe-area-inset-top))}
+
+/* v93 Diary: tocchi 97-06 */
+#tu,#pub{--skc:#5a4b2a!important}
+#tu.sk1,#pub.sk1{--skc:#1f3a7a!important}
+#tu.sk2,#pub.sk2{--skc:#8a3658!important}
+#tu.sk3,#pub.sk3{--skc:#4c573b!important}
+#tu.sk4,#pub.sk4{--skc:#2c4a73!important}
+#tu .me,#pub .me{background:linear-gradient(var(--skc),#141414)!important}
+#tu .pol,#pub .pol{background:#fff!important;padding:6px 6px 20px!important;box-shadow:0 4px 14px rgba(0,0,0,.5)!important;transform:rotate(-3deg)!important}
+#tu .pol .av,#pub .pol .av{border-radius:2px!important;width:80px;height:80px;flex:0 0 80px}
+#tu .tape,#pub .tape{display:block!important}
+.dv .cnt .st .dig{background:#050805!important;border:1px solid #2a2a2a;border-radius:6px;padding:6px 10px 4px!important;box-shadow:inset 0 0 12px rgba(57,255,106,.12);text-shadow:0 0 6px rgba(57,255,106,.55)}
+#tu .cd{gap:12px;align-items:center}
+#tu .cd .disc{display:grid!important;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:conic-gradient(from 20deg,#c9c9c9,#f4f4f4,#cfe3ea,#e9dfe6,#f2f0df,#c9c9c9);box-shadow:0 1px 4px rgba(0,0,0,.35);place-items:center;animation:spin 6s linear infinite}
+#tu .cd .disc i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.dv .cas .cl{background:#fff repeating-linear-gradient(transparent 0 17px,#cfe0ff 17px 18px)!important;background-position:0 16px!important;border-radius:3px;padding:5px 10px 6px!important;transform:rotate(-.6deg)}
+.dv .cas .cl b{color:#ff2e88!important;font:800 10px Archivo,sans-serif!important;letter-spacing:2px!important}
+.dv .cas .cl em{font:22px/1.1 Caveat,cursive!important;color:#1c2a8a!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.dv .cas:not(.on) .cl em{color:#9aa!important}
+.dv .cas{background:linear-gradient(#2b2b2b,#151515)!important;border:1px solid #333}
+.dv .t8{background:#fff!important;color:#111!important;padding:5px 5px 8px!important;border-radius:2px!important;box-shadow:0 3px 10px rgba(0,0,0,.45)!important}
+.dv .t8:nth-child(odd){transform:rotate(-1.5deg)!important}
+.dv .t8:nth-child(even){transform:rotate(1.5deg)!important}
+.dv .t8 span{color:#111;font:20px/1.1 Caveat,cursive!important;padding:4px 4px 0!important}
+.dv .top8{padding-top:12px!important;padding-bottom:14px!important}
+#tu .fig,#pub .fig{background:#fff!important;color:#111!important;border-radius:6px;padding:5px 5px 8px!important;box-shadow:0 2px 8px rgba(0,0,0,.4)!important}
+#tu .fig b,#pub .fig b{color:#111!important}
+#tu .fig .no,#pub .fig .no{display:block!important}
+#tu .hand,#pub .hand{position:relative}
+#tu .cust{display:flex!important;align-items:center;gap:12px;margin:14px 16px 0!important}
+#tu .cust[hidden]{display:none!important}
+#tu .cust .cl2{font:700 12px Archivo,sans-serif;color:#8c8c8c;text-transform:uppercase;letter-spacing:.8px}
+#tu .sks button{width:28px;height:28px;border:2px solid #333}
+#tu .sks button[data-k="0"]{background:#5a4b2a}#tu .sks button[data-k="1"]{background:#1f3a7a}#tu .sks button[data-k="2"]{background:#8a3658}#tu .sks button[data-k="3"]{background:#4c573b}#tu .sks button[data-k="4"]{background:#2c4a73}
+#tu .sks button.on{outline:2px solid #fff;outline-offset:2px}
+#tu .cust .gout{margin-left:auto}
+#tu .me,#pub .me{padding-top:calc(88px + env(safe-area-inset-top))!important}
 </style>
 </head>
 <body>
@@ -469,11 +506,11 @@ header#home{padding-top:env(safe-area-inset-top)}
 
 <div id="tu" class="dv" aria-label="Diary"><div class="wrap pg">
  <div class="dtop"><a href="#home" class="hbtn">← Home</a></div>
- <div class="me"><div class="pol"><div class="av" id="tav">?</div></div><div class="who"><h2 id="tname">Diary</h2><p id="mood" class="mood" contenteditable="true" spellcheck="false" aria-label="Il tuo stato">scrivi qui come ti senti…</p></div></div>
+ <div class="me"><div class="pol"><div class="av" id="tav">?</div><i class="tape"></i></div><div class="who"><h2 id="tname">Diary</h2><p id="mood" class="mood" contenteditable="true" spellcheck="false" aria-label="Il tuo stato">scrivi qui come ti senti…</p></div></div>
  <div class="cnt"><span class="st"><span id="sch" class="dig">000000</span><span class="lbl">canali visti</span></span><span class="st"><b id="sfav" class="dig">0</b><span class="lbl">mi piace</span></span><span class="vis" id="svis" hidden></span></div>
  <div class="acc" id="acc"><button class="btn" id="gin" type="button">Entra con Google</button>
   <p id="accm">Salvi i tuoi video su tutti i dispositivi. Entrando confermi di avere almeno 14 anni e di aver letto la <a href="privacy.html">privacy</a>.</p></div>
- <button class="cd" id="myzap" type="button" aria-label="Il mio Zap"><span class="lab">▶ Il mio Zap</span></button>
+ <button class="cd" id="myzap" type="button" aria-label="Il mio Zap"><span class="disc"><i></i></span><span class="lab">Il mio Zap</span></button>
  <div class="casw" id="mysongw"><button class="cas" id="mysong" type="button" aria-label="Canzone"><span class="rl"><i></i><i></i></span><span class="cl"><b>La mia canzone</b><em id="mysongt">scegli…</em></span></button><button class="ced" id="songed" type="button" hidden aria-label="Cambia canzone">Cambia</button></div>
  <h3 class="hand" id="allh" hidden>Mi piace</h3>
  <div class="fgrid" id="favs"></div>
@@ -481,12 +518,12 @@ header#home{padding-top:env(safe-area-inset-top)}
  <div class="top8" id="top8"></div>
  <h3 class="hand">Figurine <small id="alc">0/20</small> <button type="button" class="catb" data-add="1">Modifica</button></h3>
  <div class="album" id="album"></div>
- <div class="pedit" id="pedit" hidden><h3 class="hand">Profilo</h3><input id="nick" maxlength="20" autocomplete="off" aria-label="Nickname" placeholder="nickname"><button class="btn" id="nsave" type="button">Salva</button><label class="btn k" for="pic">Cambia foto</label><input type="file" id="pic" accept="image/*" hidden><button type="button" id="gout" class="gout" hidden>Esci</button><p id="pmsg"></p></div>
- <div class="cust" id="cust" hidden><div class="sks" id="sks" aria-label="Skin"><button type="button" data-k="0" aria-label="Carta"></button><button type="button" data-k="1" aria-label="Notte"></button><button type="button" data-k="2" aria-label="Rosa"></button><button type="button" data-k="3" aria-label="Mimetico"></button><button type="button" data-k="4" aria-label="Denim"></button></div></div>
+ <div class="pedit" id="pedit" hidden><h3 class="hand">Profilo</h3><input id="nick" maxlength="20" autocomplete="off" aria-label="Nickname" placeholder="nickname"><button class="btn" id="nsave" type="button">Salva</button><label class="btn k" for="pic">Cambia foto</label><input type="file" id="pic" accept="image/*" hidden><p id="pmsg"></p></div>
+ <div class="cust" id="cust" hidden><span class="cl2">Colore</span><div class="sks" id="sks" aria-label="Skin"><button type="button" data-k="0" aria-label="Carta"></button><button type="button" data-k="1" aria-label="Notte"></button><button type="button" data-k="2" aria-label="Rosa"></button><button type="button" data-k="3" aria-label="Mimetico"></button><button type="button" data-k="4" aria-label="Denim"></button></div><button type="button" id="gout" class="gout" hidden>Esci</button></div>
 </div></div>
 <div id="pub" class="dv" aria-label="Diary pubblico"><div class="wrap pg">
  <div class="dtop"><button class="hbtn" id="pubx" type="button" aria-label="Indietro">← Indietro</button></div>
- <div class="me"><div class="pol"><div class="av" id="pav">?</div></div><div class="who"><h2 class="pn" id="pname"></h2><p class="mood" id="pmood"></p></div></div>
+ <div class="me"><div class="pol"><div class="av" id="pav">?</div><i class="tape"></i></div><div class="who"><h2 class="pn" id="pname"></h2><p class="mood" id="pmood"></p></div></div>
  <div class="cnt"><span class="st"><span id="pch" class="dig">000000</span><span class="lbl">canali visti</span></span><span class="vis" id="pvis"></span></div>
  <div class="casw" id="psongw"><button class="cas" id="psong" type="button" aria-label="Canzone"><span class="rl"><i></i><i></i></span><span class="cl"><b>La sua canzone</b><em id="psongt"></em></span></button></div>
  <h3 class="hand">Top 8</h3>
@@ -518,7 +555,7 @@ header#home{padding-top:env(safe-area-inset-top)}
 <script>
 {
 let V=[];
-const VER="92";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
+const VER="93";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[],x.genere||"",+x.views||0,+x.mese||0]).filter(v=>v[0]);start();buildZap();route();if(EMBED)setTimeout(()=>{if(!apiLoaded)loadApi()},700)}).catch(()=>{});
