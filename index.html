@@ -110,7 +110,7 @@ body.zapping{overflow:hidden}
 #remote button,#remote a{min-height:52px;padding:0 12px;border-radius:14px;border:0;background:#2c2c2c;color:#fff;font:400 24px/1 VT323,monospace;display:grid;place-items:center;text-decoration:none;cursor:pointer}
 #rOff{background:#c0182f!important}#rSnd.on{background:var(--y)!important;color:#111!important}
 .sl .info{transition:bottom .15s,opacity .4s}.osd{transition:opacity .4s}#zap.calm .sl.live .info,#remote{display:none!important}#pz{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:400 64px/1 VT323,monospace;color:#fff;text-shadow:0 0 12px #000;opacity:0;pointer-events:none}#pz.on{animation:pz .9s ease-out}@keyframes pz{0%{opacity:1}70%{opacity:1}100%{opacity:0}}#zap.calm #ch{opacity:0}#ch{top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2;pointer-events:none}#zap.rc .sl .info{bottom:calc(84px + env(safe-area-inset-bottom))}
-#tv{position:fixed;z-index:0;opacity:0;pointer-events:none;background:#000;transition:opacity .15s}#tv iframe{width:100%;height:100%;border:0}
+#tv{position:fixed;z-index:0;opacity:0;pointer-events:none;background:#000;transition:opacity .15s}#tv iframe{width:100%;height:100%;border:0}#ttf{position:absolute;inset:0}
 .sl.live .vid{background:transparent}.sl.live .vid>*{visibility:hidden}
 #feed{position:relative;z-index:1;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}#feed::-webkit-scrollbar{display:none}
 .sl{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(106px + env(safe-area-inset-top)) 0 calc(150px + env(safe-area-inset-bottom))}
@@ -185,7 +185,7 @@ body.zapping{overflow:hidden}
  <div class="zbar"><button type="button" id="zfav" aria-pressed="false" aria-label="Mi piace">♡</button><button type="button" id="snd" aria-pressed="false" aria-label="Audio">🔇</button><a href="#home" class="off" aria-label="Spegni">⏻ SPEGNI</a></div>
  <div id="ch" class="osd" aria-hidden="true"></div>
  <div id="remote" hidden><a href="#home" id="rOff"></a></div><div id="pz" aria-hidden="true"></div>
- <div id="tv"><div id="tvp"></div></div>
+ <div id="tv"><div id="tvp"></div><iframe id="ttf" hidden allow="autoplay; encrypted-media; fullscreen" title="TikTok"></iframe></div>
  <div id="feed"></div>
  <div id="noise"></div>
 </div>
@@ -197,15 +197,15 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="33";
+const VER="34";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
-const idOf=u=>{const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
+const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
 const CATS=[["all","Tutto"],["doc","Documentaries"],["making","Making of"],["cribs","Cribs"],["trl","TRL"],["live","Live on MTV"],["vhs","VHS"]];
 const EMBED=location.protocol==="https:"&&!/claude|anthropic/i.test(location.hostname);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const yt=id=>id.startsWith("dm:")?"https://www.dailymotion.com/video/"+id.slice(3):"https://www.youtube.com/watch?v="+id;
-const thumb=id=>EMBED?`<img loading="lazy" alt="" src="${id.startsWith("dm:")?"https://www.dailymotion.com/thumbnail/video/"+id.slice(3):"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg"}">`:"";
+const yt=id=>id.startsWith("tt:")?(LNK[id]||"https://www.tiktok.com/@/video/"+id.slice(3)):id.startsWith("dm:")?"https://www.dailymotion.com/video/"+id.slice(3):"https://www.youtube.com/watch?v="+id;
+const thumb=id=>EMBED&&!id.startsWith("tt:")?`<img loading="lazy" alt="" src="${id.startsWith("tt:")?"https://www.tiktok.com/player/v1/"+id.slice(3)+"?autoplay=1&rel=0&description=0":id.startsWith("dm:")?"https://www.dailymotion.com/thumbnail/video/"+id.slice(3):"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg"}">`:"";
 const $=i=>document.getElementById(i);
 let B=[];
 const ad=i=>{const b=B[i];return b&&/^https:/.test(b.link)?`<a class="ad" href="${esc(b.link)}">${/^https:/.test(b.img||"")?`<img alt="${esc(b.nome||"")}" src="${esc(b.img)}">`:esc(b.nome||"")}</a>`:`<a class="ad" href="#scena">Il tuo banner qui</a>`};
@@ -234,25 +234,28 @@ const place=n=>{const el=slEl(n);if(!el)return;const r=el.querySelector(".vid").
 let ct=0;const wake=()=>{$("zap").classList.remove("calm");clearTimeout(ct);ct=setTimeout(()=>$("zap").classList.add("calm"),4000)};
 const show=n=>{wake();$("feed").querySelectorAll(".sl.live").forEach(x=>x.classList.remove("live"));place(n);slEl(n)?.classList.add("live");$("ch").textContent="CH "+String(n+1).padStart(2,"0");syncFav();$("tv").style.opacity=1};
 const hide=()=>{$("tv").style.opacity=0;$("feed").querySelectorAll(".sl.live").forEach(x=>x.classList.remove("live"))};
-let zrStart=null;const saveZR=()=>{if(!P||!pReady||cur<0)return;try{const v=V[order[cur]];localStorage.setItem("zap-zr",JSON.stringify({id:v[0],t:Math.floor(P.getCurrentTime()||0)}))}catch(_){}};setInterval(()=>{if($("zap").classList.contains("on"))saveZR()},4000);document.addEventListener("visibilitychange",()=>{if(document.hidden&&$("zap").classList.contains("on"))saveZR()});const play=n=>{const v=V[order[n]];const st=(n===0&&zrStart!=null)?zrStart:startAt(v);zrStart=null;P.loadVideoById({videoId:v[0],startSeconds:st});snd?P.unMute():P.mute();show(n)};
+let tSt=0,tT=0;const TF=()=>$("ttf");const isTT=()=>cur>=0&&order.length&&V[order[cur]][0].startsWith("tt:");const tPost=(type,value)=>{try{TF().contentWindow.postMessage({type,value,"x-tiktok-player":true},"*")}catch(_){}};
+addEventListener("message",e=>{if(!/tiktok\.com$/.test(new URL(e.origin).hostname))return;let d=e.data;if(typeof d==="string"){try{d=JSON.parse(d)}catch(_){return}}if(!d||!d["x-tiktok-player"])return;if(d.type==="onStateChange")tSt=d.value;if(d.type==="onCurrentTime"&&d.value)tT=d.value.currentTime||0;if(d.type==="onPlayerReady"&&snd)tPost("unMute")});
+const ttOff=()=>{const f=TF();if(f&&!f.hidden){f.hidden=true;f.src="about:blank"}const y=P&&P.getIframe&&P.getIframe();if(y)y.style.visibility=""};
+let zrStart=null;const saveZR=()=>{if(cur<0||(!isTT()&&(!P||!pReady)))return;try{const v=V[order[cur]];localStorage.setItem("zap-zr",JSON.stringify({id:v[0],t:Math.floor(isTT()?tT:(P.getCurrentTime()||0))}))}catch(_){}};setInterval(()=>{if($("zap").classList.contains("on"))saveZR()},4000);document.addEventListener("visibilitychange",()=>{if(document.hidden&&$("zap").classList.contains("on"))saveZR()});const play=n=>{const v=V[order[n]];const st=(n===0&&zrStart!=null)?zrStart:startAt(v);zrStart=null;if(v[0].startsWith("tt:")){if(P&&pReady)P.pauseVideo();const y=P&&P.getIframe&&P.getIframe();if(y)y.style.visibility="hidden";const f=TF();tSt=0;tT=0;f.src="https://www.tiktok.com/player/v1/"+v[0].slice(3)+"?autoplay=1&loop=1&muted="+(snd?0:1)+"&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0";f.hidden=false;show(n);return}ttOff();P.loadVideoById({videoId:v[0],startSeconds:st});snd?P.unMute():P.mute();show(n)};
 const loadApi=()=>{if(apiLoaded)return;apiLoaded=true;window.onYouTubeIframeAPIReady=()=>{P=new YT.Player("tvp",{host:"https://www.youtube-nocookie.com",width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,playsinline:1,controls:0,rel:0,modestbranding:1,iv_load_policy:3},events:{onReady:()=>{pReady=true;P.mute();if(pend!=null){const p=pend;pend=null;play(p)}}}})};const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)};
 const tune=n=>{if(n===cur)return;cur=n;const z=$("noise");z.classList.add("on");setTimeout(()=>z.classList.remove("on"),180);
 if(n>=order.length-3){const add=batch().slice(0,40),from=order.length;order.push(...add);addSlides(add,from)}
-if(!EMBED||!$("zap").classList.contains("on"))return;if(!pReady){pend=n;loadApi();return}play(n)};
+if(!EMBED||!$("zap").classList.contains("on"))return;if(V[order[n]][0].startsWith("tt:")){loadApi();play(n);return}if(!pReady){pend=n;loadApi();return}play(n)};
 $("feed").addEventListener("scroll",()=>{hide();clearTimeout(st);st=setTimeout(()=>{if(pReady&&cur>=0&&$("zap").classList.contains("on"))show(cur)},200)},{passive:true});
 addEventListener("resize",()=>{if(cur>=0)place(cur)});
-$("snd").addEventListener("click",()=>{snd=!snd;syncSnd();if(P&&pReady){snd?P.unMute():P.mute();P.playVideo()}});
+$("snd").addEventListener("click",()=>{snd=!snd;syncSnd();if(isTT()){tPost(snd?"unMute":"mute");tPost("play");return}if(P&&pReady){snd?P.unMute():P.mute();P.playVideo()}});
 let rt=0;const remote=on=>{clearTimeout(rt);$("remote").classList.toggle("on",on);if(on)rt=setTimeout(()=>remote(false),6000)};
 const syncSnd=()=>{$("snd").textContent=snd?"🔊":"🔇";$("snd").classList.toggle("on",snd);$("snd").setAttribute("aria-pressed",snd)};syncSnd();
-$("feed").addEventListener("click",e=>{if(!EMBED){const sl=e.target.closest(".sl");if(sl)location.href=yt(V[order[+sl.dataset.i]][0]);return}if(!e.target.closest(".sl"))return;wake();if(!snd){$("snd").click();return}if(P&&pReady){const pl=P.getPlayerState()===1;pl?P.pauseVideo():P.playVideo();const k=$("pz");k.textContent=pl?"❚❚":"▶";k.classList.remove("on");void k.offsetWidth;k.classList.add("on")}});
+$("feed").addEventListener("click",e=>{if(!EMBED){const sl=e.target.closest(".sl");if(sl)location.href=yt(V[order[+sl.dataset.i]][0]);return}if(!e.target.closest(".sl"))return;wake();if(!snd){$("snd").click();return}if(isTT()||(P&&pReady)){const tt=isTT();const pl=tt?tSt===1:P.getPlayerState()===1;if(tt)tPost(pl?"pause":"play");else pl?P.pauseVideo():P.playVideo();const k=$("pz");k.textContent=pl?"❚❚":"▶";k.classList.remove("on");void k.offsetWidth;k.classList.add("on")}});
 const step=d=>{const t=slEl(cur+d);t&&t.scrollIntoView({behavior:"smooth"});remote(true)};
 $("rOff").addEventListener("click",()=>remote(false));
 addEventListener("keydown",e=>{if(!$("zap").classList.contains("on"))return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const t=slEl(cur+(e.key==="ArrowDown"?1:-1));t&&t.scrollIntoView({behavior:"smooth"})}});
 const route=()=>{const on=location.hash==="#zap";$("zap").classList.toggle("on",on);document.body.classList.toggle("zapping",on);
-if(on){if(cur<0)tune(0);else if(EMBED){if(pReady)play(cur);else{pend=cur;loadApi()}}}else{saveZR();hide();if(P&&pReady)P.pauseVideo()}};
+if(on){if(cur<0)tune(0);else if(EMBED){if(pReady||V[order[cur]][0].startsWith("tt:"))play(cur);else{pend=cur;loadApi()}}}else{saveZR();hide();ttOff();if(P&&pReady)P.pauseVideo()}};
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{if(!EMBED)return;const a=e.target.closest("[data-id]");if(!a)return;e.preventDefault();const id=a.dataset.id;
-openV(id,0);$("myt").href=yt(id);$("myt").textContent=id.startsWith("dm:")?"Apri su Dailymotion":"Apri su YouTube";$("mds").textContent=(V.find(v=>v[0]===id)||[])[7]||"";$("modal").classList.add("on")});
+openV(id,0);$("myt").href=yt(id);$("myt").textContent=id.startsWith("tt:")?"Apri su TikTok":id.startsWith("dm:")?"Apri su Dailymotion":"Apri su YouTube";$("mds").textContent=(V.find(v=>v[0]===id)||[])[7]||"";$("modal").classList.add("on")});
 let cardF=null;let fav=[];try{fav=JSON.parse(localStorage.getItem("zap-fav")||"[]")}catch(_){}
 const isFav=id=>fav.includes(id);
 const syncFav=()=>{const m=$("mfav");if(m&&curV){const f=isFav(curV);m.textContent=f?"♥ Salvato":"♡ Salva";m.classList.toggle("on",f)}const z=$("zfav");if(z&&cur>=0&&order.length){const f=isFav(V[order[cur]][0]);z.textContent=f?"♥":"♡";z.classList.toggle("on",f);z.setAttribute("aria-pressed",f)}};
@@ -267,7 +270,7 @@ const fmt=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60)
 let curV=null,t0=0,s0=0,gotT=false;
 const saveCW=t=>{if(!curV)return;const v=V.find(x=>x[0]===curV),d=v?secs(v[4]):0;if(t<20||(d&&t>d-30)){if(cw&&cw.id===curV){cw=null;localStorage.removeItem(CWK)}}else{cw={id:curV,t:Math.floor(t)};localStorage.setItem(CWK,JSON.stringify(cw))}drawCW()};
 const nowT=()=>gotT?lastT:s0+(Date.now()-t0)/1000;let lastT=0;
-const openV=(id,st)=>{curV=id;s0=st||0;t0=Date.now();gotT=false;lastT=s0;$("mscreen").innerHTML=`<iframe id="mfr" src="${id.startsWith("dm:")?"https://www.dailymotion.com/embed/video/"+id.slice(3)+"?autoplay=1"+(st?"&start="+Math.floor(st):""):"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&enablejsapi=1"+(st?"&start="+Math.floor(st):"")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;const f=$("mfr");f.addEventListener("load",()=>{const ping=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(_){}};ping();setTimeout(ping,800);setTimeout(ping,2500)});$("myt").href=yt(id);$("mds").textContent=(V.find(v=>v[0]===id)||[])[7]||"";$("modal").classList.add("on");syncFav()};
+const openV=(id,st)=>{curV=id;s0=st||0;t0=Date.now();gotT=false;lastT=s0;$("mscreen").innerHTML=`<iframe id="mfr" src="${id.startsWith("tt:")?"https://www.tiktok.com/player/v1/"+id.slice(3)+"?autoplay=1&rel=0&description=0":id.startsWith("dm:")?"https://www.dailymotion.com/embed/video/"+id.slice(3)+"?autoplay=1"+(st?"&start="+Math.floor(st):""):"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&enablejsapi=1"+(st?"&start="+Math.floor(st):"")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;const f=$("mfr");f.addEventListener("load",()=>{const ping=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(_){}};ping();setTimeout(ping,800);setTimeout(ping,2500)});$("myt").href=yt(id);$("mds").textContent=(V.find(v=>v[0]===id)||[])[7]||"";$("modal").classList.add("on");syncFav()};
 addEventListener("message",e=>{if(!/youtube/.test(e.origin))return;let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(_){return}const t=d&&d.info&&d.info.currentTime;if(typeof t==="number"&&curV){gotT=true;lastT=t;if(!saveCW.l||Date.now()-saveCW.l>4000){saveCW.l=Date.now();saveCW(t)}}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&curV)saveCW(nowT())});addEventListener("pagehide",()=>{if(curV)saveCW(nowT())});
 const drawCW=()=>{const b=$("cw");if(!b)return;const v=cw&&V.find(x=>x[0]===cw.id);if(!v){b.hidden=true;return}b.hidden=false;b.querySelector(".cwt").textContent=v[1];b.querySelector(".cwa").textContent=v[2]+" · "+fmt(cw.t);const d=secs(v[4]);b.querySelector(".cwbar i").style.width=(d?Math.min(100,cw.t/d*100):0)+"%"};
