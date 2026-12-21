@@ -200,6 +200,7 @@ body.zapping{overflow:hidden}
 #tv{overflow:hidden}#tv iframe:not(#ttf){position:absolute;left:0;top:-150px;width:100%;height:calc(100% + 300px)}
 #zcom{position:absolute;z-index:6;right:max(10px,env(safe-area-inset-right));top:calc(46% + 44px);width:58px;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;padding:0}#zcom svg{width:38px;height:38px;fill:#fff;filter:drop-shadow(0 0 1px #000) drop-shadow(0 2px 6px rgba(0,0,0,.8))}#zcom b{font:800 13px Archivo,sans-serif;text-shadow:0 1px 4px #000;min-height:16px}#zcom:active{transform:scale(1.15)}
 .csbox{display:flex;flex-direction:column;height:70vh;max-height:70vh;padding-bottom:0}.clist{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}.cem{color:#888;text-align:center;margin:30px 0}.crow{display:flex;gap:10px;padding:10px 0}.cav{flex:0 0 36px;height:36px;border-radius:50%;overflow:hidden;background:var(--y);color:#111;display:grid;place-items:center;font:800 15px Archivo}.cav img{width:100%;height:100%;object-fit:cover}.cbd{flex:1;min-width:0}.chd{display:flex;gap:8px;align-items:baseline}.chd b{font-size:13px;color:#666}.chd span{font-size:12px;color:#aaa}.cbd p{margin:2px 0 0;font-size:15px;color:#111;overflow-wrap:anywhere;white-space:pre-wrap}.cact{background:none;border:0;padding:4px 0 0;font:700 12px Archivo;color:#999;cursor:pointer}.cform{display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee;background:#fff}.cform[hidden]{display:none}.cform input{flex:1;min-width:0;min-height:44px;border-radius:999px;border:2px solid #111;padding:0 14px;font:inherit;color:#111;background:#fff}.cform input::placeholder{color:#888}#cgo{display:flex;justify-content:center;margin:10px 0 calc(10px + env(safe-area-inset-bottom))}#cgo[hidden]{display:none}
+#zcom,#csheet{display:none!important}
 </style>
 </head>
 <body>
@@ -297,7 +298,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="64";document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
+const VER="65";document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -336,7 +337,7 @@ $("zsrc").addEventListener("click",e=>{const b=e.target.closest("[data-src]");e.
 const slEl=n=>$("feed").querySelector(`[data-i="${n}"]`);
 const place=n=>{const el=slEl(n);if(!el)return;const r=el.querySelector(".vid").getBoundingClientRect(),t=$("tv").style;t.left=r.left+"px";t.top=r.top+"px";t.width=r.width+"px";t.height=r.height+"px"};
 let ct=0;const wake=()=>{$("zap").classList.remove("calm");clearTimeout(ct);ct=setTimeout(()=>$("zap").classList.add("calm"),4000)};
-const show=n=>{wake();$("feed").querySelectorAll(".sl.live").forEach(x=>x.classList.remove("live"));place(n);slEl(n)?.classList.add("live");$("ch").textContent="CH "+String(n+1).padStart(2,"0");window.zapComTune&&window.zapComTune(V[order[n]][0]);syncFav();$("tv").style.opacity=((ytWait||ytHold)&&!isTT())?0:1};
+const show=n=>{wake();$("feed").querySelectorAll(".sl.live").forEach(x=>x.classList.remove("live"));place(n);slEl(n)?.classList.add("live");$("ch").textContent="CH "+String(n+1).padStart(2,"0");syncFav();$("tv").style.opacity=((ytWait||ytHold)&&!isTT())?0:1};
 const hide=()=>{$("tv").style.opacity=0;$("feed").querySelectorAll(".sl.live").forEach(x=>x.classList.remove("live"))};
 let tSt=0,tT=0;const TF=()=>$("ttf");const isTT=()=>cur>=0&&order.length&&V[order[cur]][0].startsWith("tt:");const tPost=(type,value)=>{try{TF().contentWindow.postMessage({type,value,"x-tiktok-player":true},"*")}catch(_){}};
 addEventListener("message",e=>{if(!/tiktok\.com$/.test(new URL(e.origin).hostname))return;let d=e.data;if(typeof d==="string"){try{d=JSON.parse(d)}catch(_){return}}if(!d||!d["x-tiktok-player"])return;if(d.type==="onStateChange")tSt=d.value;if(d.type==="onCurrentTime"&&d.value)tT=d.value.currentTime||0;if(d.type==="onPlayerReady"&&snd)tPost("unMute")});
