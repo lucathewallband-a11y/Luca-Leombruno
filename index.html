@@ -103,6 +103,13 @@ nav.tab a:hover{color:var(--y)}
 
 .cw{display:flex;align-items:center;gap:12px;background:#111;color:#fff;border-radius:14px;padding:12px 12px 12px 14px;margin-bottom:14px;cursor:pointer}.cw[hidden]{display:none}.cwp{flex:0 0 46px;height:46px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-size:20px}.cwi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cwi b{font:400 15px Archivo Black,sans-serif;color:var(--y);text-transform:uppercase}.cwt{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cwa{font-size:14px;color:#bbb}.cwbar{height:4px;background:#333;border-radius:2px;margin-top:6px;overflow:hidden}.cwbar i{display:block;height:100%;background:var(--p,#ff2e88)}.cwx{flex:0 0 36px;height:36px;border:0;border-radius:50%;background:#2a2a2a;color:#fff;font-size:22px;cursor:pointer}.zapgo{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--k);color:var(--y);text-decoration:none;border-radius:14px;padding:16px 20px;margin-bottom:14px;min-height:64px}.zapgo span{font:400 40px/1 VT323,monospace;color:#3f6;text-shadow:0 0 8px #3f6}.zapgo small{color:#fff;font-weight:800;font-size:14px}
 #zap{position:fixed;inset:0;z-index:8;background:#000;color:#fff;display:none}
+#zfav{position:absolute;z-index:6;right:max(10px,env(safe-area-inset-right));top:46%;transform:translateY(-50%);width:58px;height:58px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:34px;line-height:1;display:grid;place-items:center;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.7);transition:transform .15s}#zfav.on{color:var(--p)}#zfav:active{transform:translateY(-50%) scale(1.2)}
+#tu{position:fixed;inset:0;z-index:6;background:var(--k);color:#fff;display:none;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 0 calc(90px + env(safe-area-inset-bottom))}#tu.on{display:block}body.tuing{overflow:hidden}
+.me{display:flex;gap:14px;align-items:center}.me .av{width:72px;height:72px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font:28px "Archivo Black";overflow:hidden;flex:0 0 72px}.me .av img{width:100%;height:100%;object-fit:cover}.me h2{font-size:28px}
+.stats{display:flex;gap:10px;margin:16px 0}.stats div{flex:1;background:#1b1b1b;border-radius:14px;padding:12px;text-align:center}.stats b{display:block;font:30px "Archivo Black";color:var(--y)}.stats span{font-size:13px;opacity:.8}
+#myzap{width:100%;justify-content:center;min-height:56px;font-size:20px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.fgrid .c{width:auto;color:#111}
+#tu .empty{opacity:.7;margin:20px 0}
 #zap.on{display:block}
 body.zapping{overflow:hidden}
 #remote{position:absolute;z-index:4;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.15s;background:rgba(20,20,20,.88);border:1px solid #333;border-radius:20px;padding:6px;display:grid;grid-template-columns:1fr;width:min(240px,calc(100vw - 24px))}
@@ -136,7 +143,7 @@ body.zapping{overflow:hidden}
 <body>
 <header id="home">
  <div class="wrap">
-  <div class="top"><div class="logo"><b>ZAP</b></div><div class="tr"><a id="login" href="#scena" aria-label="Accedi">Entra</a><div class="rec"><i></i>REC</div></div></div>
+  <div class="top"><div class="logo"><b>ZAP</b></div><div class="tr"><a id="login" href="#tu" aria-label="Accedi">Entra</a><div class="rec"><i></i>REC</div></div></div>
   <div class="hero">
       <a class="zapgo" href="#zap"><span>▶ ZAP</span></a>
    <div class="cw" id="cw" hidden role="button" tabindex="0"><div class="cwp">▶</div><div class="cwi"><b>Continua a guardare</b><span class="cwt"></span><span class="cwa"></span><div class="cwbar"><i></i></div></div><button type="button" class="cwx" aria-label="Rimuovi">×</button></div>
@@ -146,7 +153,7 @@ body.zapping{overflow:hidden}
 </header>
 
 <section id="archivio">
- <div class="wrap" id="favs" hidden></div>
+ 
  <div class="wrap" id="rows"></div>
 </section>
 
@@ -172,17 +179,25 @@ body.zapping{overflow:hidden}
    <div class="spot"><h3>Your brand</h3></div>
    <div class="spot"><h3>Your band</h3></div>
   </div>
-  <div class="acc" id="acc"><button class="btn" id="gin" type="button">Entra con Google</button><button class="btn k" id="gout" type="button" hidden>Esci</button>
-   <p id="accm">Per salvare i preferiti su tutti i tuoi dispositivi. Entrando confermi di avere almeno 14 anni e di aver letto la <a href="privacy.html">privacy</a>.</p></div>
+
  </div>
 </section>
 
 <footer><div class="wrap">Fan made. Video su YouTube.</div></footer>
 
-<nav class="tab"><a href="#home">Home</a><a href="#zap">Zap</a><a href="#eventi">Nights</a><a href="#scena">Scene</a></nav>
+<nav class="tab"><a href="#home">Home</a><a href="#zap">Zap</a><a href="#eventi">Nights</a><a href="#scena">Scene</a><a href="#tu">Tu</a></nav>
 
+<div id="tu" aria-label="Il tuo profilo"><div class="wrap">
+ <div class="me"><div class="av" id="tav">?</div><div><h2 id="tname">Tu</h2></div></div>
+ <div class="stats"><div><b id="sfav">0</b><span>preferiti</span></div><div><b id="sch">0</b><span>canali zappati</span></div></div>
+ <button class="btn" id="myzap" type="button">▶ MY ZAP</button>
+  <div class="acc" id="acc"><button class="btn" id="gin" type="button">Entra con Google</button><button class="btn k" id="gout" type="button" hidden>Esci</button>
+   <p id="accm">Per salvare i preferiti su tutti i tuoi dispositivi. Entrando confermi di avere almeno 14 anni e di aver letto la <a href="privacy.html">privacy</a>.</p></div>
+ <div class="rowh"><h2>Favorites</h2></div>
+ <div class="fgrid" id="favs"></div>
+</div></div>
 <div id="zap" aria-label="Zapping">
- <div class="zbar"><button type="button" id="zfav" aria-pressed="false" aria-label="Mi piace">♡</button><button type="button" id="snd" aria-pressed="false" aria-label="Audio">🔇</button><a href="#home" class="off" aria-label="Spegni">⏻ SPEGNI</a></div>
+ <button type="button" id="zfav" aria-pressed="false" aria-label="Mi piace">♡</button><div class="zbar"><button type="button" id="snd" aria-pressed="false" aria-label="Audio">🔇</button><a href="#home" class="off" aria-label="Spegni">⏻ SPEGNI</a></div>
  <div id="ch" class="osd" aria-hidden="true"></div>
  <div id="remote" hidden><a href="#home" id="rOff"></a></div><div id="pz" aria-hidden="true"></div>
  <div id="tv"><div id="tvp"></div><iframe id="ttf" hidden allow="autoplay; encrypted-media; fullscreen" title="TikTok"></iframe></div>
@@ -197,7 +212,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="34";
+const VER="35";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -224,11 +239,11 @@ const startAt=v=>v[8]!==""&&v[8]!=null?+v[8]:(v[5]==="short"?0:Math.min(90,Math.
 const noiseUrl=(()=>{const c=document.createElement("canvas");c.width=c.height=200;const x=c.getContext("2d"),d=x.createImageData(200,200);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c.toDataURL()})();
 $("noise").style.backgroundImage=`url(${noiseUrl})`;
 const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const batch=()=>sh(V.map((_,i)=>i).filter(i=>V[i][5]==="short"));
+let myMode=false,builtMode=null;const batch=()=>{if(myMode){const m=fav.map(id=>V.findIndex(v=>v[0]===id&&v[5]==="short")).filter(i=>i>=0);if(m.length)return sh(m)}return sh(V.map((_,i)=>i).filter(i=>V[i][5]==="short"))};
 const slide=(k,n)=>{const v=V[k];return `<section class="sl${v[5]==="short"?" v":""}" data-i="${n}"><div class="vid">${thumb(v[0])}<span class="nm">${esc(v[2])}</span></div><div class="info"><h3>${esc(v[1])}</h3><div class="a">${esc(v[2])}</div>${v[7]?`<p>${esc(v[7])}</p>`:""}</div></section>`};
 const addSlides=(ks,from)=>{$("feed").insertAdjacentHTML("beforeend",ks.map((k,j)=>slide(k,from+j)).join(""));$("feed").querySelectorAll(".sl:not([data-o])").forEach(el=>{el.dataset.o=1;io.observe(el)})};
 const buildZap=()=>{io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)tune(+e.target.dataset.i)}),{root:$("feed"),threshold:[.6]});
-{let zr=null;try{zr=JSON.parse(localStorage.getItem("zap-zr")||"null")}catch(_){}const zi=zr?V.findIndex(v=>v[0]===zr.id&&v[5]==="short"):-1;const b=batch();order=(zi>=0?[zi,...b.filter(i=>i!==zi)]:b).slice(0,40);zrStart=zi>=0?zr.t:null}$("feed").innerHTML="";addSlides(order,0)};
+builtMode=myMode;{let zr=null;try{zr=JSON.parse(localStorage.getItem("zap-zr")||"null")}catch(_){}const zi=zr&&!myMode?V.findIndex(v=>v[0]===zr.id&&v[5]==="short"):-1;const b=batch();order=(zi>=0?[zi,...b.filter(i=>i!==zi)]:b).slice(0,40);zrStart=zi>=0?zr.t:null}$("feed").innerHTML="";addSlides(order,0)};
 const slEl=n=>$("feed").querySelector(`[data-i="${n}"]`);
 const place=n=>{const el=slEl(n);if(!el)return;const r=el.querySelector(".vid").getBoundingClientRect(),t=$("tv").style;t.left=r.left+"px";t.top=r.top+"px";t.width=r.width+"px";t.height=r.height+"px"};
 let ct=0;const wake=()=>{$("zap").classList.remove("calm");clearTimeout(ct);ct=setTimeout(()=>$("zap").classList.add("calm"),4000)};
@@ -239,7 +254,7 @@ addEventListener("message",e=>{if(!/tiktok\.com$/.test(new URL(e.origin).hostnam
 const ttOff=()=>{const f=TF();if(f&&!f.hidden){f.hidden=true;f.src="about:blank"}const y=P&&P.getIframe&&P.getIframe();if(y)y.style.visibility=""};
 let zrStart=null;const saveZR=()=>{if(cur<0||(!isTT()&&(!P||!pReady)))return;try{const v=V[order[cur]];localStorage.setItem("zap-zr",JSON.stringify({id:v[0],t:Math.floor(isTT()?tT:(P.getCurrentTime()||0))}))}catch(_){}};setInterval(()=>{if($("zap").classList.contains("on"))saveZR()},4000);document.addEventListener("visibilitychange",()=>{if(document.hidden&&$("zap").classList.contains("on"))saveZR()});const play=n=>{const v=V[order[n]];const st=(n===0&&zrStart!=null)?zrStart:startAt(v);zrStart=null;if(v[0].startsWith("tt:")){if(P&&pReady)P.pauseVideo();const y=P&&P.getIframe&&P.getIframe();if(y)y.style.visibility="hidden";const f=TF();tSt=0;tT=0;f.src="https://www.tiktok.com/player/v1/"+v[0].slice(3)+"?autoplay=1&loop=1&muted="+(snd?0:1)+"&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0";f.hidden=false;show(n);return}ttOff();P.loadVideoById({videoId:v[0],startSeconds:st});snd?P.unMute():P.mute();show(n)};
 const loadApi=()=>{if(apiLoaded)return;apiLoaded=true;window.onYouTubeIframeAPIReady=()=>{P=new YT.Player("tvp",{host:"https://www.youtube-nocookie.com",width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,playsinline:1,controls:0,rel:0,modestbranding:1,iv_load_policy:3},events:{onReady:()=>{pReady=true;P.mute();if(pend!=null){const p=pend;pend=null;play(p)}}}})};const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)};
-const tune=n=>{if(n===cur)return;cur=n;const z=$("noise");z.classList.add("on");setTimeout(()=>z.classList.remove("on"),180);
+const tune=n=>{if(n===cur)return;cur=n;try{localStorage.setItem("zap-chn",+(localStorage.getItem("zap-chn")||0)+1)}catch(_){}const z=$("noise");z.classList.add("on");setTimeout(()=>z.classList.remove("on"),180);
 if(n>=order.length-3){const add=batch().slice(0,40),from=order.length;order.push(...add);addSlides(add,from)}
 if(!EMBED||!$("zap").classList.contains("on"))return;if(V[order[n]][0].startsWith("tt:")){loadApi();play(n);return}if(!pReady){pend=n;loadApi();return}play(n)};
 $("feed").addEventListener("scroll",()=>{hide();clearTimeout(st);st=setTimeout(()=>{if(pReady&&cur>=0&&$("zap").classList.contains("on"))show(cur)},200)},{passive:true});
@@ -251,7 +266,7 @@ $("feed").addEventListener("click",e=>{if(!EMBED){const sl=e.target.closest(".sl
 const step=d=>{const t=slEl(cur+d);t&&t.scrollIntoView({behavior:"smooth"});remote(true)};
 $("rOff").addEventListener("click",()=>remote(false));
 addEventListener("keydown",e=>{if(!$("zap").classList.contains("on"))return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const t=slEl(cur+(e.key==="ArrowDown"?1:-1));t&&t.scrollIntoView({behavior:"smooth"})}});
-const route=()=>{const on=location.hash==="#zap";$("zap").classList.toggle("on",on);document.body.classList.toggle("zapping",on);
+const route=()=>{const h=location.hash;const tu=h==="#tu";$("tu").classList.toggle("on",tu);document.body.classList.toggle("tuing",tu);if(tu)drawFav();const on=h==="#zap"||h==="#myzap";myMode=h==="#myzap";if(on&&V.length&&builtMode!==myMode){saveZR();hide();ttOff();cur=-1;order=[];buildZap()}$("zap").classList.toggle("on",on);document.body.classList.toggle("zapping",on);
 if(on){if(cur<0)tune(0);else if(EMBED){if(pReady||V[order[cur]][0].startsWith("tt:"))play(cur);else{pend=cur;loadApi()}}}else{saveZR();hide();ttOff();if(P&&pReady)P.pauseVideo()}};
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{if(!EMBED)return;const a=e.target.closest("[data-id]");if(!a)return;e.preventDefault();const id=a.dataset.id;
@@ -259,10 +274,10 @@ openV(id,0);$("myt").href=yt(id);$("myt").textContent=id.startsWith("tt:")?"Apri
 let cardF=null;let fav=[];try{fav=JSON.parse(localStorage.getItem("zap-fav")||"[]")}catch(_){}
 const isFav=id=>fav.includes(id);
 const syncFav=()=>{const m=$("mfav");if(m&&curV){const f=isFav(curV);m.textContent=f?"♥ Salvato":"♡ Salva";m.classList.toggle("on",f)}const z=$("zfav");if(z&&cur>=0&&order.length){const f=isFav(V[order[cur]][0]);z.textContent=f?"♥":"♡";z.classList.toggle("on",f);z.setAttribute("aria-pressed",f)}};
-const drawFav=()=>{const b=$("favs");if(!b)return;const L=fav.map(id=>V.find(v=>v[0]===id)).filter(Boolean);if(!L.length){b.hidden=true;b.innerHTML="";return}b.hidden=false;b.innerHTML=`<div class="rowh"><h2>Favorites</h2><div class="nb"><button type="button" data-r="fav" data-d="-1" aria-label="Indietro">‹</button><button type="button" data-r="fav" data-d="1" aria-label="Avanti">›</button></div></div><div class="rail" id="r-fav">${L.map(cardF).join("")}</div>`};
+const drawFav=()=>{const b=$("favs");if(!b||!cardF)return;const L=fav.map(id=>V.find(v=>v[0]===id)).filter(Boolean);$("sfav").textContent=L.length;$("myzap").hidden=!L.some(v=>v[5]==="short");b.innerHTML=L.length?L.map(cardF).join(""):`<p class="empty">Tocca ♡ su un video e lo trovi qui.</p>`;$("sch").textContent=+(localStorage.getItem("zap-chn")||0)};
 const toggleFav=id=>{if(!id)return;fav=isFav(id)?fav.filter(x=>x!==id):[id,...fav];localStorage.setItem("zap-fav",JSON.stringify(fav));syncFav();drawFav();window.zapPush&&window.zapPush(fav)};
 window.zapFav={get:()=>fav.slice(),set:a=>{fav=a.slice(0,1000);localStorage.setItem("zap-fav",JSON.stringify(fav));syncFav();drawFav()}};
-$("mfav").addEventListener("click",()=>toggleFav(curV));
+$("mfav").addEventListener("click",()=>toggleFav(curV));$("myzap").addEventListener("click",()=>{location.hash="#myzap"});
 $("zfav").addEventListener("click",e=>{e.stopPropagation();wake();if(cur>=0)toggleFav(V[order[cur]][0])});
 $("favs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=$("r-"+b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:"smooth"})});
 const CWK="zap-cw";let cw=null;try{cw=JSON.parse(localStorage.getItem(CWK)||"null")}catch(_){}
@@ -297,9 +312,9 @@ getRedirectResult(auth).catch(()=>{});
 $("gin").addEventListener("click",async()=>{try{await signInWithPopup(auth,G)}catch(e){if(/popup|cancelled|operation-not-supported/i.test(e.code||"")&&!/closed-by-user/.test(e.code||""))signInWithRedirect(auth,G);else $("accm").textContent="Non è andata. Riprova."}});
 $("gout").addEventListener("click",()=>signOut(auth));
 onAuthStateChanged(auth,async u=>{me=u;const L=$("login");$("gin").hidden=!!u;$("gout").hidden=!u;
- if(u){L.innerHTML=u.photoURL?`<img src="${u.photoURL}" alt="" referrerpolicy="no-referrer">`:"♥";L.setAttribute("aria-label","Account");$("accm").textContent="Dentro. I preferiti ora ti seguono ovunque.";
+ if(u){L.innerHTML=u.photoURL?`<img src="${u.photoURL}" alt="" referrerpolicy="no-referrer">`:"♥";L.setAttribute("aria-label","Account");$("accm").textContent="Dentro. I preferiti ora ti seguono ovunque.";const av=$("tav");if(u.photoURL){av.innerHTML="";const im=document.createElement("img");im.src=u.photoURL;im.alt="";im.referrerPolicy="no-referrer";av.appendChild(im)}else av.textContent=(u.displayName||"?")[0];$("tname").textContent=(u.displayName||"Tu").split(" ")[0];
   try{const s=await getDoc(doc(db,"users",u.uid));const r=s.exists()?(s.data().fav||[]):[];const loc=window.zapFav?window.zapFav.get():[];const m=[...new Set([...loc,...r])];window.zapFav&&window.zapFav.set(m);if(m.length!==r.length||m.some((x,i)=>x!==r[i]))push(m)}catch(e){console.warn("zap load",e)}}
- else{L.textContent="Entra";L.setAttribute("aria-label","Accedi")}});
+ else{$("tav").textContent="?";$("tname").textContent="Tu";L.textContent="Entra";L.setAttribute("aria-label","Accedi")}});
 </script>
 </body>
 </html>
