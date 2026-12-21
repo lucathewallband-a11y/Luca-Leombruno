@@ -307,6 +307,20 @@ body.zapping{overflow:hidden}
 .pad.empty em{background:none;color:var(--y);font:800 11px Archivo,sans-serif;letter-spacing:2.5px;padding:0}
 .pad.empty span{font:800 clamp(20px,5.5vw,30px)/1.1 Archivo,sans-serif;color:#fff;letter-spacing:-.3px}
 .pad.empty:after{content:"Scopri come ›";position:absolute;right:16px;bottom:16px;font:700 13px Archivo,sans-serif;color:#bbb}
+/* v86 Zapping irresistibile */
+.zapgo{position:relative;overflow:hidden;flex-direction:column;gap:8px;min-height:168px;background:#111;border-radius:10px;padding:0;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.zgm{position:absolute;inset:0;overflow:hidden}
+.zgt{display:flex;gap:6px;height:100%;width:max-content;animation:zgm 48s linear infinite}
+.zgt i{flex:none;width:96px;height:100%;border-radius:6px;overflow:hidden;background:#222}
+.zgt img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes zgm{to{transform:translateX(-50%)}}
+.zapgo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.72) 75%);pointer-events:none}
+.zapgo span{position:relative;z-index:1;background:#fff;color:#111;border-radius:6px;padding:14px 26px;font:800 22px/1 Archivo,sans-serif;animation:zgp 2.6s ease-in-out infinite}
+@keyframes zgp{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.4)}60%{box-shadow:0 0 0 14px rgba(255,255,255,0),0 8px 22px rgba(0,0,0,.4)}}
+.zgc{position:relative;z-index:1;font:600 13px Archivo,sans-serif;font-style:normal;color:#ddd;letter-spacing:.3px}
+.zapgo:hover .zgt{animation-duration:20s}
+.zapgo:active span{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.zgt,.zapgo span{animation:none}}
 </style>
 </head>
 <body>
@@ -316,7 +330,7 @@ body.zapping{overflow:hidden}
   <nav class="qn" id="qn" aria-label="Sezioni"></nav>
   <div class="hero">
       <div id="topad" class="topad"></div>
-      <a class="zapgo" href="#zap"><span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Zapping</span></a>
+      <a class="zapgo" href="#zap"><div class="zgm" id="zgm" aria-hidden="true"></div><span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Zapping</span><em class="zgc" id="zgc"></em></a>
    <div class="cw" id="cw" hidden role="button" tabindex="0"><div class="cwp">▶</div><div class="cwi"><b>Continua a guardare</b><span class="cwt"></span><span class="cwa"></span><div class="cwbar"><i></i></div></div><button type="button" class="cwx" aria-label="Rimuovi">×</button></div>
    <div class="t10" id="t10" hidden></div>
    <div class="feat" id="feat"></div>
@@ -410,7 +424,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="85";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
+const VER="86";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[],x.genere||"",+x.views||0,+x.mese||0]).filter(v=>v[0]);start();buildZap();route();if(EMBED)setTimeout(()=>{if(!apiLoaded)loadApi()},700)}).catch(()=>{});
@@ -428,7 +442,7 @@ const fmtV=n=>n>=1e6?(n/1e6).toFixed(1).replace(".",",").replace(",0","")+" mln"
 const top10=()=>{const L=V.filter(v=>v[5]!=="short"&&v[5]!=="mv"&&v[11]>0&&secOf(v[4])>=1200).sort((a,b)=>b[11]-a[11]).slice(0,10);const el=$("t10");if(L.length<3){el.hidden=true;return}
 el.innerHTML=`<h2>TOP 10<small>i più visti</small></h2><div class="t10r">${L.map((v,i)=>`<a class="t1${i===9?" ten":""}" href="${yt(v[0])}" data-id="${v[0]}"><span class="n">${i+1}</span><div class="b"><div class="im">${thumb(v[0])}<span class="du">${v[4]}</span></div><h3>${esc(v[1])}</h3><div class="m">${esc(v[2])} <b>· ${fmtV(v[11])}</b></div></div></a>`).join("")}</div>`;el.hidden=false};
 document.addEventListener("click",e=>{const a=e.target.closest('.qn a[href="#top10"]');if(!a)return;e.preventDefault();$("t10").scrollIntoView({behavior:"smooth",block:"start"})});
-const start=()=>{$("topad").innerHTML=adTop();top10();
+const start=()=>{$("topad").innerHTML=adTop();top10();{const S=V.filter(v=>v[5]==="short"&&!v[0].includes(":")).sort(()=>Math.random()-.5).slice(0,12);if(EMBED&&S.length){const t=S.map(v=>`<i><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${v[0]}/oar2.jpg" data-fb="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg"></i>`).join("");$("zgm").innerHTML=`<div class="zgt">${t+t}</div>`}$("zgc").textContent=V.filter(v=>v[5]==="short").length+" canali"}
 const fcard=v=>`<div class="fc"><a class="screen" href="${yt(v[0])}" data-id="${v[0]}">${thumb(v[0])}<span class="big">${esc(v[2])}</span><span class="play">▶ ${v[4]}</span></a><div class="in"><span class="tag">ON AIR</span><h3>${esc(v[1])}</h3><div class="meta">${esc(v[2])}</div><p class="ds">${esc(v[7])}</p></div></div>`;const DOCS=V.filter(v=>v[5]==="doc");const drawFeat=all=>{$("feat").innerHTML=(all?DOCS:DOCS.slice(0,10)).map(fcard).join("")+(all||DOCS.length<=10?"":`<button type="button" class="fc more" id="fmore"><b>+${DOCS.length-10}</b><span>Mostra di più</span></button>`);const m=$("fmore");if(m)m.addEventListener("click",()=>{drawFeat(1);$("feat").children[10]?.scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"})})};const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const drawMonth=()=>{const now=new Date(),m=now.getMonth()+1,Y=now.getFullYear();const L=V.filter(v=>v[12]===m&&v[5]!=="short"&&v[5]!=="mv"&&secOf(v[4])>=1200).sort((a,b)=>b[11]-a[11]);const el=$("feat");if(!L.length){el.hidden=true;return}el.hidden=false;el.className="mo";
 el.innerHTML=`<h2>ACCADEVA A ${MESI[m-1].toUpperCase()}</h2><div class="mor">${L.map(v=>{const n=Y-(+v[3]);return `<a class="mc" href="${yt(v[0])}" data-id="${v[0]}"><div class="im">${thumb(v[0])}<span class="ago">${MESI[m-1].slice(0,3).toUpperCase()} ${v[3]} · ${n} anni fa</span><span class="du">${v[4]}</span></div><h3>${esc(v[1])}</h3><div class="m">${esc(v[2])}</div></a>`}).join("")}</div>`};
