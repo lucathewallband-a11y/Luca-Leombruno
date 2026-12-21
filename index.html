@@ -143,7 +143,7 @@ body.zapping{overflow:hidden}
 <body>
 <header id="home">
  <div class="wrap">
-  <div class="top"><div class="logo"><b>ZAP</b></div><div class="tr"><a id="login" href="#tu" aria-label="Accedi">Entra</a><div class="rec"><i></i>REC</div></div></div>
+  <div class="top"><div class="logo"><b>ZAP</b></div><div class="tr"><a id="login" href="#diary" aria-label="Accedi">Entra</a><div class="rec"><i></i>REC</div></div></div>
   <div class="hero">
       <a class="zapgo" href="#zap"><span>▶ ZAP</span></a>
    <div class="cw" id="cw" hidden role="button" tabindex="0"><div class="cwp">▶</div><div class="cwi"><b>Continua a guardare</b><span class="cwt"></span><span class="cwa"></span><div class="cwbar"><i></i></div></div><button type="button" class="cwx" aria-label="Rimuovi">×</button></div>
@@ -185,10 +185,10 @@ body.zapping{overflow:hidden}
 
 <footer><div class="wrap">Fan made. Video su YouTube.</div></footer>
 
-<nav class="tab"><a href="#home">Home</a><a href="#zap">Zap</a><a href="#eventi">Nights</a><a href="#scena">Scene</a><a href="#tu">Tu</a></nav>
+<nav class="tab"><a href="#home">Home</a><a href="#zap">Zap</a><a href="#eventi">Nights</a><a href="#scena">Scene</a><a href="#diary">Diary</a></nav>
 
-<div id="tu" aria-label="Il tuo profilo"><div class="wrap">
- <div class="me"><div class="av" id="tav">?</div><div><h2 id="tname">Tu</h2></div></div>
+<div id="tu" aria-label="Diary"><div class="wrap">
+ <div class="me"><div class="av" id="tav">?</div><div><h2 id="tname">Diary</h2></div></div>
  <div class="stats"><div><b id="sfav">0</b><span>preferiti</span></div><div><b id="sch">0</b><span>canali zappati</span></div></div>
  <button class="btn" id="myzap" type="button">▶ MY ZAP</button>
   <div class="acc" id="acc"><button class="btn" id="gin" type="button">Entra con Google</button><button class="btn k" id="gout" type="button" hidden>Esci</button>
@@ -212,7 +212,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="35";
+const VER="36";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -266,7 +266,7 @@ $("feed").addEventListener("click",e=>{if(!EMBED){const sl=e.target.closest(".sl
 const step=d=>{const t=slEl(cur+d);t&&t.scrollIntoView({behavior:"smooth"});remote(true)};
 $("rOff").addEventListener("click",()=>remote(false));
 addEventListener("keydown",e=>{if(!$("zap").classList.contains("on"))return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const t=slEl(cur+(e.key==="ArrowDown"?1:-1));t&&t.scrollIntoView({behavior:"smooth"})}});
-const route=()=>{const h=location.hash;const tu=h==="#tu";$("tu").classList.toggle("on",tu);document.body.classList.toggle("tuing",tu);if(tu)drawFav();const on=h==="#zap"||h==="#myzap";myMode=h==="#myzap";if(on&&V.length&&builtMode!==myMode){saveZR();hide();ttOff();cur=-1;order=[];buildZap()}$("zap").classList.toggle("on",on);document.body.classList.toggle("zapping",on);
+const route=()=>{const h=location.hash;const tu=h==="#diary";$("tu").classList.toggle("on",tu);document.body.classList.toggle("tuing",tu);if(tu)drawFav();const on=h==="#zap"||h==="#myzap";myMode=h==="#myzap";if(on&&V.length&&builtMode!==myMode){saveZR();hide();ttOff();cur=-1;order=[];buildZap()}$("zap").classList.toggle("on",on);document.body.classList.toggle("zapping",on);
 if(on){if(cur<0)tune(0);else if(EMBED){if(pReady||V[order[cur]][0].startsWith("tt:"))play(cur);else{pend=cur;loadApi()}}}else{saveZR();hide();ttOff();if(P&&pReady)P.pauseVideo()}};
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{if(!EMBED)return;const a=e.target.closest("[data-id]");if(!a)return;e.preventDefault();const id=a.dataset.id;
@@ -312,9 +312,9 @@ getRedirectResult(auth).catch(()=>{});
 $("gin").addEventListener("click",async()=>{try{await signInWithPopup(auth,G)}catch(e){if(/popup|cancelled|operation-not-supported/i.test(e.code||"")&&!/closed-by-user/.test(e.code||""))signInWithRedirect(auth,G);else $("accm").textContent="Non è andata. Riprova."}});
 $("gout").addEventListener("click",()=>signOut(auth));
 onAuthStateChanged(auth,async u=>{me=u;const L=$("login");$("gin").hidden=!!u;$("gout").hidden=!u;
- if(u){L.innerHTML=u.photoURL?`<img src="${u.photoURL}" alt="" referrerpolicy="no-referrer">`:"♥";L.setAttribute("aria-label","Account");$("accm").textContent="Dentro. I preferiti ora ti seguono ovunque.";const av=$("tav");if(u.photoURL){av.innerHTML="";const im=document.createElement("img");im.src=u.photoURL;im.alt="";im.referrerPolicy="no-referrer";av.appendChild(im)}else av.textContent=(u.displayName||"?")[0];$("tname").textContent=(u.displayName||"Tu").split(" ")[0];
+ if(u){L.innerHTML=u.photoURL?`<img src="${u.photoURL}" alt="" referrerpolicy="no-referrer">`:"♥";L.setAttribute("aria-label","Account");$("accm").textContent="Dentro. I preferiti ora ti seguono ovunque.";const av=$("tav");if(u.photoURL){av.innerHTML="";const im=document.createElement("img");im.src=u.photoURL;im.alt="";im.referrerPolicy="no-referrer";av.appendChild(im)}else av.textContent=(u.displayName||"?")[0];$("tname").textContent=(u.displayName||"Diary").split(" ")[0];
   try{const s=await getDoc(doc(db,"users",u.uid));const r=s.exists()?(s.data().fav||[]):[];const loc=window.zapFav?window.zapFav.get():[];const m=[...new Set([...loc,...r])];window.zapFav&&window.zapFav.set(m);if(m.length!==r.length||m.some((x,i)=>x!==r[i]))push(m)}catch(e){console.warn("zap load",e)}}
- else{$("tav").textContent="?";$("tname").textContent="Tu";L.textContent="Entra";L.setAttribute("aria-label","Accedi")}});
+ else{$("tav").textContent="?";$("tname").textContent="Diary";L.textContent="Entra";L.setAttribute("aria-label","Accedi")}});
 </script>
 </body>
 </html>
