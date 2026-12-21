@@ -117,7 +117,7 @@ nav.tab a:hover,nav.tab a.on{color:var(--y)}
 .np{margin:14px 0 0 18px;font-weight:800;color:#c0105f}
 .cnt{display:flex;align-items:center;gap:10px;margin:16px 0 0 18px}.cnt .dig{font:34px/1 VT323,monospace;background:#111;color:#39ff6a;padding:4px 10px;border-radius:6px;letter-spacing:3px}.cnt .lbl{font-weight:800}.cnt .lbl b{color:var(--p)}
 .cd{display:flex;align-items:center;gap:14px;margin:20px 0 0 18px;background:none;border:0;cursor:pointer;padding:0;color:#111}.cd .disc{width:96px;height:96px;border-radius:50%;background:conic-gradient(from 20deg,#c9c9c9,#f4f4f4,#cfe3ea,#e9dfe6,#f2f0df,#c9c9c9);box-shadow:0 3px 10px rgba(0,0,0,.3);display:grid;place-items:center;transition:transform 1s}.cd .disc i{width:26px;height:26px;border-radius:50%;background:#f4efe2;box-shadow:0 0 0 6px rgba(255,255,255,.6)}.cd:hover .disc,.cd:active .disc{transform:rotate(200deg)}.cd .lab{font:26px "Permanent Marker",cursive}
-.dv .acc{margin-left:18px}
+.dv .acc{margin:16px 0 0 18px}
 .dv .hand{font-size:24px;margin:26px 0 10px 18px}
 .top8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-left:18px}.t8{display:block;background:#fff;padding:4px 4px 6px;box-shadow:0 2px 6px rgba(0,0,0,.2);text-decoration:none;color:#111;font-size:11px;font-weight:800;text-align:center}.t8:nth-child(odd){transform:rotate(-1deg)}.t8:nth-child(even){transform:rotate(1deg)}.t8 .th{aspect-ratio:1;overflow:hidden;background:#111;display:grid;place-items:center;color:var(--y);font:12px "Archivo Black";margin-bottom:4px}.t8 .th img{width:100%;height:100%;object-fit:cover}.t8 span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dv .fgrid{margin-left:18px}
@@ -160,8 +160,8 @@ body.zapping{overflow:hidden}
 .zbar{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;gap:8px;z-index:2}
 .zbar .off,.zbar #snd,.zbar #zfav{position:relative;overflow:hidden;min-height:48px;border-radius:999px;font:800 16px/1 Archivo,sans-serif;letter-spacing:.5px;border:1px solid rgba(0,0,0,.5);box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6)}.zbar .off::before,.zbar #snd::before,.zbar #zfav::before{content:"";position:absolute;left:6%;right:6%;top:2px;height:48%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.08));pointer-events:none}.zbar .off{background:linear-gradient(#ff6a5c,#d4170c 55%,#a30d05);padding:0 20px;text-shadow:0 -1px 0 rgba(0,0,0,.4)}.zbar #zfav{background:linear-gradient(#7a7a7a,#2b2b2b 55%,#111);min-width:52px;font-size:24px;color:#fff}.zbar #zfav.on{background:linear-gradient(#ff7ab3,#ff2e88 55%,#c0105f)}#mfav.on{background:var(--p,#ff2e88);color:#fff;border-color:var(--p,#ff2e88)}#favs[hidden]{display:none}.zbar #snd{background:linear-gradient(#7a7a7a,#2b2b2b 55%,#111);min-width:52px;font-size:20px}.zbar button,.zbar a{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.15);color:#fff;font:700 15px Archivo;display:grid;place-items:center;text-decoration:none;cursor:pointer}
 #snd.on{background:var(--y);color:var(--k)}
-.hint{position:absolute;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:#888;animation:hb 1.6s infinite}
-@keyframes hb{50%{transform:translateY(-6px)}}
+.hint{position:absolute;z-index:5;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));text-align:center;font-size:56px;line-height:1;color:#fff;text-shadow:0 2px 10px #000;pointer-events:none;animation:hb 1.2s infinite}
+@keyframes hb{50%{transform:translateY(-18px);opacity:.6}}
 #noise{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background-size:200px;z-index:3}
 #noise.on{opacity:.9;transition:none}
 @media(prefers-reduced-motion:reduce){.hint{animation:none}#noise{display:none}}
@@ -239,11 +239,12 @@ body.zapping{overflow:hidden}
 <div id="tu" class="dv" aria-label="Diary"><div class="wrap pg">
  <div class="dtop"><a href="#home" class="dlogo" aria-label="Home"><b>ZAP</b></a><button type="button" id="gout" class="gout" hidden>Esci</button></div>
  <div class="me"><div class="pol"><div class="av" id="tav">?</div><i class="tape"></i></div><div class="who"><h2 id="tname">Diary</h2><p id="mood" class="mood" contenteditable="true" spellcheck="false" aria-label="Il tuo stato">scrivi qui come ti senti…</p></div></div>
+  <div class="acc" id="acc"><button class="btn" id="gin" type="button">Entra con Google</button>
+   <p id="accm">Per salvare i preferiti su tutti i tuoi dispositivi. Entrando confermi di avere almeno 14 anni e di aver letto la <a href="privacy.html">privacy</a>.</p></div>
  <p class="np" id="np" hidden>♫ <span id="npt"></span></p>
  <div class="cnt"><span class="lbl">CH</span><span id="sch" class="dig">000000</span><span class="lbl"><b id="sfav">0</b> ♥</span><span class="vis" id="svis" hidden></span></div>
  <button class="cd" id="myzap" type="button" aria-label="Il mio Zap"><span class="disc"><i></i></span><span class="lab">MY ZAP</span></button>
-  <div class="acc" id="acc"><button class="btn" id="gin" type="button">Entra con Google</button>
-   <p id="accm">Per salvare i preferiti su tutti i tuoi dispositivi. Entrando confermi di avere almeno 14 anni e di aver letto la <a href="privacy.html">privacy</a>.</p></div>
+
  <div class="cust" id="cust" hidden><div class="sks" id="sks" aria-label="Skin"><button type="button" data-k="0" style="background:#f4efe2" aria-label="Carta"></button><button type="button" data-k="1" style="background:#14161c" aria-label="Notte"></button><button type="button" data-k="2" style="background:#ffc6dc" aria-label="Rosa"></button><button type="button" data-k="3" style="background:#4c573b" aria-label="Mimetico"></button><button type="button" data-k="4" style="background:#2c4a73" aria-label="Denim"></button></div></div>
  <div class="pedit" id="pedit" hidden><input id="nick" maxlength="20" autocomplete="off" aria-label="Nickname" placeholder="nickname"><button class="btn" id="nsave" type="button">Salva</button><label class="btn k" for="pic">Cambia foto</label><input type="file" id="pic" accept="image/*" hidden><p id="pmsg"></p></div>
  <h3 class="hand">Top 8</h3>
@@ -267,7 +268,7 @@ body.zapping{overflow:hidden}
 <div id="zap" aria-label="Zapping">
  <button type="button" id="zfav" aria-pressed="false" aria-label="Mi piace">♡</button><div class="zbar"><button type="button" id="snd" aria-pressed="false" aria-label="Audio">🔇</button><a href="#home" class="off" aria-label="Spegni">⏻ SPEGNI</a></div>
  <div id="ch" class="osd" aria-hidden="true"></div>
- <div id="remote" hidden><a href="#home" id="rOff"></a></div><div id="pz" aria-hidden="true"></div>
+ <div id="remote" hidden><a href="#home" id="rOff"></a></div><div id="pz" aria-hidden="true"></div><div class="hint" id="zhint" hidden aria-hidden="true">︿</div>
  <div id="tv"><div id="tvp"></div><iframe id="ttf" hidden allow="autoplay; encrypted-media; fullscreen" title="TikTok"></iframe></div>
  <div id="feed"></div>
  <div id="noise"></div>
@@ -280,7 +281,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="43";
+const VER="44";
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[]]).filter(v=>v[0]);start();buildZap();route()}).catch(()=>{});
@@ -325,7 +326,7 @@ const loadApi=()=>{if(apiLoaded)return;apiLoaded=true;window.onYouTubeIframeAPIR
 let dw=0;const tune=n=>{if(n===cur)return;cur=n;clearTimeout(dw);dw=setTimeout(()=>{if(cur!==n||!$("zap").classList.contains("on"))return;try{localStorage.setItem("zap-chn",+(localStorage.getItem("zap-chn")||0)+1)}catch(_){}window.zapCount&&window.zapCount()},3000);const z=$("noise");z.classList.add("on");setTimeout(()=>z.classList.remove("on"),180);
 if(n>=order.length-3){const add=batch().slice(0,40),from=order.length;order.push(...add);addSlides(add,from)}
 if(!EMBED||!$("zap").classList.contains("on"))return;if(V[order[n]][0].startsWith("tt:")){loadApi();play(n);return}if(!pReady){pend=n;loadApi();return}play(n)};
-$("feed").addEventListener("scroll",()=>{hide();clearTimeout(st);st=setTimeout(()=>{if(pReady&&cur>=0&&$("zap").classList.contains("on"))show(cur)},200)},{passive:true});
+if(!localStorage.getItem("zap-sw"))$("zhint").hidden=false;$("feed").addEventListener("scroll",()=>{if(!$("zhint").hidden){$("zhint").hidden=true;localStorage.setItem("zap-sw","1")}hide();clearTimeout(st);st=setTimeout(()=>{if(pReady&&cur>=0&&$("zap").classList.contains("on"))show(cur)},200)},{passive:true});
 addEventListener("resize",()=>{if(cur>=0)place(cur)});
 $("snd").addEventListener("click",()=>{snd=!snd;syncSnd();if(isTT()){tPost(snd?"unMute":"mute");tPost("play");return}if(P&&pReady){snd?P.unMute():P.mute();P.playVideo()}});
 let rt=0;const remote=on=>{clearTimeout(rt);$("remote").classList.toggle("on",on);if(on)rt=setTimeout(()=>remote(false),6000)};
