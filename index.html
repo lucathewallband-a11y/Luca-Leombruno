@@ -314,7 +314,7 @@ body.zapping{overflow:hidden}
 .zgt i{flex:none;width:96px;height:100%;border-radius:6px;overflow:hidden;background:#222}
 .zgt img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes zgm{to{transform:translateX(-50%)}}
-.zapgo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.72) 75%);pointer-events:none}
+.zapgo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.1),rgba(0,0,0,.5) 80%);pointer-events:none}
 .zapgo span{position:relative;z-index:1;background:#fff;color:#111;border-radius:6px;padding:14px 26px;font:800 22px/1 Archivo,sans-serif;animation:zgp 2.6s ease-in-out infinite}
 @keyframes zgp{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.4)}60%{box-shadow:0 0 0 14px rgba(255,255,255,0),0 8px 22px rgba(0,0,0,.4)}}
 .zgc{position:relative;z-index:1;font:600 13px Archivo,sans-serif;font-style:normal;color:#ddd;letter-spacing:.3px}
@@ -424,7 +424,7 @@ body.zapping{overflow:hidden}
 <script>
 {
 let V=[];
-const VER="86";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
+const VER="87";document.addEventListener("load",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!/i\.ytimg\.com\/vi\//.test(t.src)||t.naturalWidth>120)return;const m=t.src.match(/\/vi\/([\w-]{11})\/([\w]+)\.jpg/);if(!m)return;if(m[2]!=="hq2"&&m[2]!=="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hq2.jpg"}else if(m[2]==="oar2"){t.src="https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"}else t.style.visibility="hidden"},true);document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){if(t.dataset.fb){const f=t.dataset.fb;delete t.dataset.fb;t.src=f;return}t.style.visibility="hidden"}},true);
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v!==VER&&new URLSearchParams(location.search).get("v")!==j.v)location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 const LNK={};const idOf=u=>{const tt=String(u).match(/tiktok\.com\/@[^/]*\/video\/(\d+)/);if(tt){LNK["tt:"+tt[1]]=u;return "tt:"+tt[1]}const dm=String(u).match(/dailymotion\.com\/video\/(x[0-9a-z]+)/i);if(dm)return "dm:"+dm[1];const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""};
 Promise.all([fetch("contenuti.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("banner.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>[])]).then(([d,b])=>{B=Array.isArray(b)?b:[];V=d.map(x=>[idOf(x.link),x.titolo,x.artista,x.anno,x.durata,x.sezione,"",x.descrizione||"",x.inizio??"",x.file||[],x.genere||"",+x.views||0,+x.mese||0]).filter(v=>v[0]);start();buildZap();route();if(EMBED)setTimeout(()=>{if(!apiLoaded)loadApi()},700)}).catch(()=>{});
